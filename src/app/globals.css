@@ -1,26 +1,178 @@
 @import "tailwindcss";
 
+/* AURELIA design system — edit colours/typography here to rebrand. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ocean: #102c2c;
+  --forest: #1c3b37;
+  --evergreen: #0b211f;
+  --ivory: #f8f5ef;
+  --pearl: #fcfbf8;
+  --gold: #c4a574;
+  --gold-light: #d9c4a3;
+  --sand: #e5d8c4;
+  --charcoal: #202321;
+  --stone: #787b72;
+  --white: #ffffff;
+  --overlay: #081a19;
+  --page-pad: clamp(1.25rem, 5.5vw, 7.5rem);
+  --nav-h: clamp(4.75rem, 8vw, 6.75rem);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ocean: var(--ocean);
+  --color-forest: var(--forest);
+  --color-evergreen: var(--evergreen);
+  --color-ivory: var(--ivory);
+  --color-pearl: var(--pearl);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-sand: var(--sand);
+  --color-charcoal: var(--charcoal);
+  --color-stone: var(--stone);
+  --color-overlay: var(--overlay);
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--evergreen);
+  color: var(--charcoal);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection { background: var(--gold); color: var(--evergreen); }
+
+:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.font-display { font-family: var(--font-cormorant), Georgia, serif; }
+
+.label-caps {
+  font-size: clamp(0.625rem, 0.6rem + 0.15vw, 0.75rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.hero-headline {
+  font-size: clamp(3rem, 1.4rem + 6vw, 7.9rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  font-weight: 300;
+}
+@media (max-width: 767px) {
+  .hero-headline { font-size: clamp(2.5rem, 12.6vw, 4.25rem); line-height: 1.02; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-headline { font-size: clamp(4.5rem, 10vw, 6rem); }
+}
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .hero-headline { font-size: clamp(4.6rem, 7vw, 6.3rem); }
+}
+
+.testimonial-quote {
+  font-size: clamp(1.2rem, 1rem + 0.9vw, 1.75rem);
+  line-height: 1.38;
+}
+
+/* Masked line reveal; initial state set by GSAP only, so content stays
+   visible if JavaScript/animation fails. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.line-mask > span { display: block; will-change: transform; }
+
+.btn-fill { position: relative; isolation: isolate; overflow: hidden; }
+.btn-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ivory);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.25, 1);
+}
+.btn-fill:hover::before,
+.btn-fill:focus-visible::before { transform: scaleY(1); }
+.btn-fill-dark::before { background: var(--ocean); }
+.btn-fill .btn-arrow { transition: transform 0.45s cubic-bezier(0.65, 0, 0.25, 1); }
+.btn-fill:hover .btn-arrow { transform: translateX(4px); }
+
+.link-line { position: relative; }
+.link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.25, 1);
+}
+.link-line:hover::after,
+.link-line:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+
+.hero-img { filter: saturate(0.88) contrast(1.02); }
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hero-progress-fill {
+  transform-origin: left;
+  animation-name: hero-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes scroll-line {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-line { animation: scroll-line 2.6s cubic-bezier(0.65, 0, 0.25, 1) infinite; }
+
+.curtain {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.curtain[data-open="true"] { clip-path: inset(0 0 0% 0); }
+
+.panel-slide { transition: transform 0.7s cubic-bezier(0.76, 0, 0.24, 1); }
+.backdrop-fade { transition: opacity 0.55s ease; }
+
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ocean) 28%, transparent);
+  border-radius: 0;
+  padding: 0.65rem 0;
+  font-size: 0.95rem;
+  color: var(--ocean);
+  transition: border-color 0.3s ease;
+}
+.field:focus { outline: none; border-bottom-color: var(--gold); }
+.field[aria-invalid="true"] { border-bottom-color: #a44a3f; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-line, .hero-progress-fill { animation: none; }
+  .curtain, .panel-slide, .backdrop-fade, .btn-fill::before {
+    transition-duration: 0.01ms;
+  }
 }

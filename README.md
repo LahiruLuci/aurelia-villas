@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AURELIA — Private Ocean Villas
 
-## Getting Started
+A premium demonstration website for a fictional ultra-luxury boutique villa
+brand on Sri Lanka's southern coast. Built to show hotel and villa owners an
+international-standard hospitality experience: cinematic full-screen hero,
+integrated guest reflections, editorial typography and calm, expensive motion.
 
-First, run the development server:
+**Phase 1 (this release):** design system, premium navigation + full-screen
+menu, cinematic three-scene hero with synchronised sample testimonials,
+pointer/scroll motion, villa preview panel and a functional reservation
+inquiry panel. Remaining homepage sections come later; the architecture is
+ready for them.
+
+## Stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS v4
+- GSAP + ScrollTrigger + `@gsap/react` (primary animation engine)
+- Lucide React icons
+- Cormorant Garamond + Manrope via `next/font`
+- Photography from the Unsplash CDN (see `ASSETS.md`)
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm run start
+npm run lint
+npx tsc --noEmit
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Deploy: import this repository into Vercel (framework preset: Next.js) and
+deploy — no environment variables are required.
 
-## Learn More
+## Customise for another hotel
 
-To learn more about Next.js, take a look at the following resources:
+Brand content is separated from components. Edit these files only:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| What | File |
+| --- | --- |
+| Hotel name, subtitle, location, SEO title/description, contact + WhatsApp number, autoplay timing | `src/config/site.ts` |
+| Menu items (future sections are "coming soon" until built) | `src/config/navigation.ts` |
+| Hero slides: headlines, copy, CTA, photographs, overlay strength | `src/data/heroSlides.ts` |
+| Guest testimonials (replace samples with verified reviews) | `src/data/testimonials.ts` |
+| Villa names, lines, details, photographs | `src/data/villas.ts` |
+| Colours and typography scale | `src/app/globals.css` (`:root` variables) |
+| Fonts | `src/app/layout.tsx` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Components live in `src/components/` (`layout/`, `hero/`, `booking/`,
+`villas/`, `ui/`), shared logic in `src/lib/`, types in `src/types/`.
 
-## Deploy on Vercel
+### WhatsApp inquiries
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Set `contact.whatsappNumber` in `src/config/site.ts` (international format,
+digits only, e.g. `94771234567`) and the reservation panel will open a
+pre-filled WhatsApp inquiry. While it is empty, guests see an inquiry
+preview with a copy button — nothing is sent, and no availability or
+booking is ever falsely confirmed.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Important limitations (demonstration build)
+
+- **Fictional brand.** Aurelia does not exist; the site is set to `noindex`
+  until a real property provides genuine details.
+- **Sample testimonials.** The guest reflections are clearly labelled
+  sample reviews. Replace them with verified reviews before launch; do not
+  add platform ratings or badges that are not real.
+- **Remote photography.** Images are served from the Unsplash CDN with a
+  responsive `next/image` loader (`src/lib/imageLoader.ts`). For a real
+  launch, replace them with the property's own photography in
+  `public/images/` and remove the loader. Sources/licence: `ASSETS.md`.
+- **No booking engine.** The reservation panel prepares an inquiry only —
+  no payments, no availability database yet.
+- **No video.** The hero uses cinematic still photography with slow camera
+  movement; there is intentionally no "Watch the Film" button until real
+  footage exists.
