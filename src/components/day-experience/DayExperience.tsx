@@ -244,9 +244,9 @@ export function DayExperience() {
 
   const skip = () => {
     scrollTweenRef.current?.kill();
-    const footer = document.querySelector("footer");
-    if (footer) {
-      const y = footer.getBoundingClientRect().top + window.scrollY;
+    const dining = document.getElementById("dining");
+    if (dining) {
+      const y = dining.getBoundingClientRect().top + window.scrollY;
       gsap.to(window, { scrollTo: { y, autoKill: false }, duration: 0.9, ease: "power2.inOut" });
     }
   };

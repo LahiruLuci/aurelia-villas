@@ -23,7 +23,7 @@ underline, cinematic layered photograph transitions, up-next preview,
 per-villa galleries, detail drawer and reservation preselection, with a
 dedicated swipeable mobile experience.
 
-**Phase 4 (this release):** A DAY AT AURELIA — a scroll-controlled
+**Phase 4:** A DAY AT AURELIA — a scroll-controlled
 day-to-night transformation of one matched villa photograph set
 (dawn → morning → golden hour → twilight → night), with an interactive
 draggable timeline, animated clock and dedicated mobile experience.
@@ -35,7 +35,15 @@ base64 text in `assets/day-experience/` and restored into
 `public/images/day-experience/` by `scripts/decode-day-images.mjs`
 (runs automatically via `predev`/`prebuild`). If the WebP files are
 later uploaded to GitHub directly, delete the `.b64` files, the script
-and the pre-hooks. Remaining homepage sections come later.
+and the pre-hooks.
+
+**Phase 5 (this release):** THE ART OF DINING — deep-evergreen editorial
+section ("Flavours of the island. Moments to savour.") with asymmetric
+photography, an interactive three-chapter dining accordion with
+synchronised photograph transitions, a parchment sample-menu booklet
+(five categories, no prices) and a private dining enquiry with preview
+and copy. Content lives in `src/data/dining.ts`. Remaining homepage
+sections come later.
 
 ## Stack
 

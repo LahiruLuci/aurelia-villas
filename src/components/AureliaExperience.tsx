@@ -11,6 +11,7 @@ import { VillaPreviewPanel } from "@/components/villas/VillaPreviewPanel";
 import { DiscoverySection } from "@/components/discovery/DiscoverySection";
 import { VillaCollection } from "@/components/villas/VillaCollection";
 import { DayExperience } from "@/components/day-experience/DayExperience";
+import { DiningSection } from "@/components/dining/DiningSection";
 
 export function AureliaExperience() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -19,10 +20,11 @@ export function AureliaExperience() {
   const [selectedVilla, setSelectedVilla] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [collectionOverlay, setCollectionOverlay] = useState(false);
+  const [diningOverlay, setDiningOverlay] = useState(false);
   const lastFocus = useRef<HTMLElement | null>(null);
 
   const anyOverlay =
-    menuOpen || reservationOpen || villasOpen || collectionOverlay;
+    menuOpen || reservationOpen || villasOpen || collectionOverlay || diningOverlay;
 
   /* Scrolled navigation state */
   useEffect(() => {
@@ -62,6 +64,14 @@ export function AureliaExperience() {
       } else if (action === "villas") {
         setMenuOpen(false);
         setVillasOpen(true);
+      } else if (action === "dining") {
+        setMenuOpen(false);
+        // Wait for the menu scroll-lock to release before scrolling.
+        window.setTimeout(() => {
+          document
+            .getElementById("dining")
+            ?.scrollIntoView({ behavior: "smooth" });
+        }, 420);
       } else if (action === "reserve") {
         openReservation();
       }
@@ -102,6 +112,9 @@ export function AureliaExperience() {
 
         {/* Phase 04 — A DAY AT AURELIA scroll-controlled day-to-night. */}
         <DayExperience />
+
+        {/* Phase 05 — THE ART OF DINING editorial section. */}
+        <DiningSection onOverlayChange={setDiningOverlay} />
       </main>
 
       <footer className="border-t border-ocean/10 bg-ivory px-[var(--page-pad)] py-10 text-ocean">

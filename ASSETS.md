@@ -56,3 +56,21 @@ GitHub snapshot push, so base64 text copies live in
 `assets/day-experience/` and `scripts/decode-day-images.mjs` restores
 them before dev/build (see README). Replace with a real property's
 matched photography before commercial launch.
+
+## Phase 5 — The Art of Dining (Unsplash CDN)
+
+| Use | Unsplash photo ID (CDN) | Subject |
+| --- | --- | --- |
+| Dining introduction (portrait) | `photo-1414235077428-338989a2e8c0` | Candlelit fine-dining table, wine glasses, plated dish |
+| Dining detail | `photo-1509358271058-acd22cc93898` | Ground island spices in spoons on a dark surface |
+| The Morning Table | `photo-1493770348161-369560ae357d` | Bright breakfast table with fruit bowls, eggs and tea |
+| Island Flavours | `photo-1631452180519-c014fe946bc7` | Coconut curry with fragrant rice and crisp papadum |
+| Dinner Under the Stars | `photo-1559339352-11d035aa65de` | Oceanfront dining terrace at dusk (graded darker in CSS) |
+
+Authenticity note: the Island Flavours photograph shows a coconut curry,
+rice and papadum in a South Asian style; it is not verified as a
+specifically Sri Lankan dish, and no banana-leaf rice-and-curry photograph
+with a clear licence was found. The Morning Table image is a breakfast
+table rather than a poolside setting, and Dinner Under the Stars is an
+oceanfront terrace at dusk rather than a private table for two on the
+beach. Replace with the property's own food photography before launch.

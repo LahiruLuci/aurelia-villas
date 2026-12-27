@@ -14,6 +14,11 @@
   --stone: #787b72;
   --white: #ffffff;
   --overlay: #081a19;
+  /* Phase 05 dining section */
+  --forest-deep: #132e29;
+  --sand-soft-2: #d8d0be;
+  --cinnamon: #a66b46;
+  --parchment: #f3eee4;
   /* Phase 02 discovery section */
   --moss: #536b5e;
   --body-green: #56615a;
@@ -35,6 +40,9 @@
   --color-charcoal: var(--charcoal);
   --color-stone: var(--stone);
   --color-overlay: var(--overlay);
+  --color-forest-deep: var(--forest-deep);
+  --color-cinnamon: var(--cinnamon);
+  --color-parchment: var(--parchment);
   --color-moss: var(--moss);
   --color-body-green: var(--body-green);
   --color-gold-deep: var(--gold-deep);
