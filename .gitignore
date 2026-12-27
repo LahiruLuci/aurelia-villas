@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Day-experience photos are restored from assets/*.b64 by scripts/decode-day-images.mjs
+/public/images/day-experience/*.webp
+/public/images/day-experience/mobile/*.webp

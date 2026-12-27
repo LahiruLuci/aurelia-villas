@@ -10,6 +10,7 @@ import { ReservationPanel } from "@/components/booking/ReservationPanel";
 import { VillaPreviewPanel } from "@/components/villas/VillaPreviewPanel";
 import { DiscoverySection } from "@/components/discovery/DiscoverySection";
 import { VillaCollection } from "@/components/villas/VillaCollection";
+import { DayExperience } from "@/components/day-experience/DayExperience";
 
 export function AureliaExperience() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -98,6 +99,9 @@ export function AureliaExperience() {
           onReserve={(id) => openReservation(id)}
           onOverlayChange={setCollectionOverlay}
         />
+
+        {/* Phase 04 — A DAY AT AURELIA scroll-controlled day-to-night. */}
+        <DayExperience />
       </main>
 
       <footer className="border-t border-ocean/10 bg-ivory px-[var(--page-pad)] py-10 text-ocean">

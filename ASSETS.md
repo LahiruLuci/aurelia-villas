@@ -39,3 +39,20 @@ Phase 3 villa covers use separate desktop (4:3/5:4) and mobile portrait
 (4:5) CDN crops with per-villa object-position in `src/data/villas.ts`;
 gallery photographs are lazy-loaded and captioned generically
 (Exterior / Interior / Terrace / Detail) as demonstration imagery.
+
+
+## Phase 4 — A Day at Aurelia (supplied local photographs)
+
+Five matched lighting states of the same fictional villa, supplied by
+the project owner as AI-generated demonstration visuals (not a real
+property; minor detail shifts are possible). Desktop 1672x941 and
+mobile 752x940 sets: `dawn`, `morning`, `golden-hour`, `twilight`,
+`night` in `public/images/day-experience/` (+ `mobile/`). Sky, stars,
+villa lighting and pool reflections are baked into the images; no
+additional environmental effects are layered on top.
+
+The binary WebP files cannot travel through this repo's text-only
+GitHub snapshot push, so base64 text copies live in
+`assets/day-experience/` and `scripts/decode-day-images.mjs` restores
+them before dev/build (see README). Replace with a real property's
+matched photography before commercial launch.

@@ -17,12 +17,25 @@ scroll-controlled expanding property photograph, interactive hotspots
 panel + feature selector, and a quiet closing action that opens the
 villa preview.
 
-**Phase 3 (this release):** THE VILLA COLLECTION interactive showcase
+**Phase 3:** THE VILLA COLLECTION interactive showcase
 ("Find your kind of escape.") — editorial villa selector with sliding
 underline, cinematic layered photograph transitions, up-next preview,
 per-villa galleries, detail drawer and reservation preselection, with a
-dedicated swipeable mobile experience. Remaining homepage sections come
-later.
+dedicated swipeable mobile experience.
+
+**Phase 4 (this release):** A DAY AT AURELIA — a scroll-controlled
+day-to-night transformation of one matched villa photograph set
+(dawn → morning → golden hour → twilight → night), with an interactive
+draggable timeline, animated clock and dedicated mobile experience.
+Chapter copy/times live in `src/data/dayExperience.ts`.
+
+Day-experience photographs are supplied local WebP files. Because the
+GitHub snapshot push for this repo is text-only, they are stored as
+base64 text in `assets/day-experience/` and restored into
+`public/images/day-experience/` by `scripts/decode-day-images.mjs`
+(runs automatically via `predev`/`prebuild`). If the WebP files are
+later uploaded to GitHub directly, delete the `.b64` files, the script
+and the pre-hooks. Remaining homepage sections come later.
 
 ## Stack
 
