@@ -14,6 +14,11 @@
   --stone: #787b72;
   --white: #ffffff;
   --overlay: #081a19;
+  /* Phase 02 discovery section */
+  --moss: #536b5e;
+  --body-green: #56615a;
+  --gold-deep: #ab8b58;
+  --divider: #dcd8cc;
   --page-pad: clamp(1.25rem, 5.5vw, 7.5rem);
   --nav-h: clamp(4.75rem, 8vw, 6.75rem);
 }
@@ -30,6 +35,10 @@
   --color-charcoal: var(--charcoal);
   --color-stone: var(--stone);
   --color-overlay: var(--overlay);
+  --color-moss: var(--moss);
+  --color-body-green: var(--body-green);
+  --color-gold-deep: var(--gold-deep);
+  --color-divider: var(--divider);
   --font-display: var(--font-cormorant);
   --font-sans: var(--font-manrope);
 }
@@ -169,9 +178,50 @@ body {
 .field:focus { outline: none; border-bottom-color: var(--gold); }
 .field[aria-invalid="true"] { border-bottom-color: #a44a3f; }
 
+/* Phase 02 — discovery section */
+.discovery-headline {
+  font-size: clamp(3rem, 1.6rem + 4.6vw, 7rem);
+  line-height: 1.0;
+  letter-spacing: -0.015em;
+  font-weight: 300;
+}
+@media (max-width: 767px) {
+  .discovery-headline { font-size: clamp(2.75rem, 13.5vw, 3.75rem); line-height: 1.04; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .discovery-headline { font-size: clamp(3.75rem, 9vw, 5rem); }
+}
+
+/* Hotspot breathing ring — slow, delayed per marker via --breathe-delay. */
+@keyframes hotspot-breathe {
+  0%, 72%, 100% { transform: scale(1); opacity: 0.55; }
+  86% { transform: scale(1.22); opacity: 0.18; }
+}
+.hotspot-ring {
+  animation: hotspot-breathe 5.5s ease-in-out infinite;
+  animation-delay: var(--breathe-delay, 0s);
+}
+
+/* Information panel mask reveal (desktop panel + mobile sheet). */
+@keyframes panel-reveal {
+  from { clip-path: inset(100% 0 0 0); opacity: 0.4; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+.panel-reveal { animation: panel-reveal 0.65s cubic-bezier(0.65, 0, 0.25, 1) both; }
+
+@keyframes panel-item {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.panel-item { animation: panel-item 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.selector-scroll { scrollbar-width: none; }
+.selector-scroll::-webkit-scrollbar { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .scroll-line, .hero-progress-fill { animation: none; }
+  .scroll-line, .hero-progress-fill, .hotspot-ring { animation: none; }
+  .panel-reveal, .panel-item { animation-duration: 0.01ms; }
   .curtain, .panel-slide, .backdrop-fade, .btn-fill::before {
     transition-duration: 0.01ms;
   }

@@ -8,8 +8,7 @@ import { FullscreenMenu } from "@/components/layout/FullscreenMenu";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { ReservationPanel } from "@/components/booking/ReservationPanel";
 import { VillaPreviewPanel } from "@/components/villas/VillaPreviewPanel";
-import { BrandMark } from "@/components/ui/BrandLogo";
-import { PremiumButton } from "@/components/ui/PremiumButton";
+import { DiscoverySection } from "@/components/discovery/DiscoverySection";
 
 export function AureliaExperience() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -87,36 +86,9 @@ export function AureliaExperience() {
           onExplore={() => setVillasOpen(true)}
         />
 
-        {/* Quiet closing band — phase 1 only. Gives the scroll cue,
-            scrolled navigation and ScrollTrigger a destination while
-            the remaining homepage sections are built later. */}
-        <section
-          id="discover"
-          className="bg-ivory px-[var(--page-pad)] py-24 text-ocean sm:py-32"
-        >
-          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <BrandMark className="mb-8 h-5 w-10 text-gold" />
-            <p className="label-caps mb-6 text-gold">{siteConfig.location}</p>
-            <h2 className="font-display text-[clamp(2.4rem,6vw,4.5rem)] font-light leading-[1.05]">
-              Privacy, held gently
-              <br />
-              <span className="italic">by the ocean.</span>
-            </h2>
-            <p className="mt-7 max-w-xl text-[1rem] leading-[1.8] text-ocean/75">
-              A private collection of oceanfront villas on Sri Lanka&apos;s
-              southern coast — infinity pools, coconut palms and the warmth of
-              Sri Lankan hospitality, at an unhurried pace.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <PremiumButton variant="dark" onClick={() => setVillasOpen(true)}>
-                Explore Our Villas
-              </PremiumButton>
-              <PremiumButton variant="dark" onClick={() => openReservation()}>
-                Reserve a Stay
-              </PremiumButton>
-            </div>
-          </div>
-        </section>
+        {/* Phase 02 — THE AURELIA EXPERIENCE discovery section.
+            Keeps the #discover anchor for the hero scroll indicator. */}
+        <DiscoverySection onExploreVillas={() => setVillasOpen(true)} />
       </main>
 
       <footer className="border-t border-ocean/10 bg-ivory px-[var(--page-pad)] py-10 text-ocean">

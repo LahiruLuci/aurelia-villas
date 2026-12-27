@@ -21,7 +21,7 @@ export function VillaPreviewPanel({
 
   useEffect(() => {
     if (!open) return;
-    const t = setTimeout(() => closeRef.current?.focus(), 500);
+    const t = setTimeout(() => closeRef.current?.focus({ preventScroll: true }), 500);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "Tab" && panelRef.current) {
@@ -33,10 +33,10 @@ export function VillaPreviewPanel({
         const last = els[els.length - 1];
         if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
-          last.focus();
+          last.focus({ preventScroll: true });
         } else if (!e.shiftKey && document.activeElement === last) {
           e.preventDefault();
-          first.focus();
+          first.focus({ preventScroll: true });
         }
       }
     };

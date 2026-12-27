@@ -5,11 +5,17 @@ brand on Sri Lanka's southern coast. Built to show hotel and villa owners an
 international-standard hospitality experience: cinematic full-screen hero,
 integrated guest reflections, editorial typography and calm, expensive motion.
 
-**Phase 1 (this release):** design system, premium navigation + full-screen
-menu, cinematic three-scene hero with synchronised sample testimonials,
+**Phase 1:** design system, premium navigation + full-screen menu,
+cinematic three-scene hero with synchronised sample testimonials,
 pointer/scroll motion, villa preview panel and a functional reservation
-inquiry panel. Remaining homepage sections come later; the architecture is
-ready for them.
+inquiry panel.
+
+**Phase 2 (this release):** THE AURELIA EXPERIENCE discovery section below
+the hero — editorial introduction ("A little closer to paradise."), a
+scroll-controlled expanding property photograph, interactive hotspots
+(pool / villas / gardens / ocean) with a desktop information panel and
+mobile bottom sheet + feature selector, and a quiet closing action that
+opens the villa preview. Remaining homepage sections come later.
 
 ## Stack
 
@@ -50,11 +56,13 @@ Brand content is separated from components. Edit these files only:
 | Hero slides: headlines, copy, CTA, photographs, overlay strength | `src/data/heroSlides.ts` |
 | Guest testimonials (replace samples with verified reviews) | `src/data/testimonials.ts` |
 | Villa names, lines, details, photographs | `src/data/villas.ts` |
+| Discovery section copy, property photograph, hotspot titles/descriptions/coordinates | `src/data/propertyDiscovery.ts` (recalibrate hotspot % coordinates against any new photograph, desktop and mobile crops separately) |
 | Colours and typography scale | `src/app/globals.css` (`:root` variables) |
 | Fonts | `src/app/layout.tsx` |
 
-Components live in `src/components/` (`layout/`, `hero/`, `booking/`,
-`villas/`, `ui/`), shared logic in `src/lib/`, types in `src/types/`.
+Components live in `src/components/` (`layout/`, `hero/`, `discovery/`,
+`booking/`, `villas/`, `ui/`), shared logic in `src/lib/`, types in
+`src/types/`.
 
 ### WhatsApp inquiries
 

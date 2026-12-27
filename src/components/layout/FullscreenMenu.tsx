@@ -23,7 +23,7 @@ export function FullscreenMenu({
 
   useEffect(() => {
     if (!open) return;
-    const t = setTimeout(() => firstRef.current?.focus(), 450);
+    const t = setTimeout(() => firstRef.current?.focus({ preventScroll: true }), 450);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "Tab" && panelRef.current) {
@@ -35,10 +35,10 @@ export function FullscreenMenu({
         const last = focusables[focusables.length - 1];
         if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
-          last.focus();
+          last.focus({ preventScroll: true });
         } else if (!e.shiftKey && document.activeElement === last) {
           e.preventDefault();
-          first.focus();
+          first.focus({ preventScroll: true });
         }
       }
     };
