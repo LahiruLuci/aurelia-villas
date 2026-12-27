@@ -29,11 +29,4 @@ export interface Testimonial {
   country: string;
 }
 
-export interface Villa {
-  id: string;
-  name: string;
-  line: string;
-  detail: string;
-  image: string;
-  imageAlt: string;
-}
+export type { Villa } from "@/types/villa";

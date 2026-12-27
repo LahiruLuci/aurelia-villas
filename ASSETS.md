@@ -15,9 +15,12 @@ For a commercial launch, replace these with the property's own photography.
 | Hero slide 2 — Private Sanctuary | `photo-1582719478250-c89cae4dc85b` | Villa bedroom, white linen, warm wood, morning light |
 | Hero slide 3 — Golden Evening | `photo-1561501900-3701fa6a0864` | Infinity pool and villa terrace at golden hour |
 | Full-screen menu | `photo-1584132967334-10e028bd69f7` | Shaded infinity pool deck overlooking the ocean |
-| Villa: The Ocean Villa | `photo-1520250497591-112f2f40a3f4` | Tropical villa pool among coconut palms |
-| Villa: The Palm Villa | `photo-1611892440504-42a792e24d32` | Villa bedroom in warm wood, soft evening light |
-| Villa: The Sunset Villa | `photo-1571003123894-1f0594d2b5d9` | Pool cabanas at dusk |
+| Villa: The Ocean Villa (Phase 3 cover) | `photo-1582719508461-905c673771fd` | Infinity pool deck and loungers facing the ocean at sunrise |
+| Villa: The Palm Villa (Phase 3 cover) | `photo-1600585154340-be6161a56a0c` | Timber and glass villa glowing at dusk beneath a garden tree |
+| Villa: The Sunset Villa (Phase 3 cover) | `photo-1551882547-ff40c63fe5fa` | White villa, palms and still pool under a pink sunset sky |
+| Ocean Villa gallery | `photo-1520250497591-112f2f40a3f4`, `photo-1618773928121-c32242e63f39`, `photo-1584622650111-993a426fbf0a` | Palm pool terrace; warm bedroom; bright bathroom detail |
+| Palm Villa gallery | `photo-1611892440504-42a792e24d32`, `photo-1600210492486-724fe5c67fb0`, `photo-1615874959474-d609969a20ed` | Timber bedroom; plant-filled living space; garden bedroom |
+| Sunset Villa gallery | `photo-1571003123894-1f0594d2b5d9`, `photo-1571896349842-33c89424de2d`, `photo-1618221195710-dd6b41faaea6` | Pool cabanas at dusk; illuminated evening pool; warm living room |
 | Phase 2 discovery property photograph | `photo-1566073771259-6a8506099945` | Warm timber private villa, curved infinity pool, sun loungers, coconut palm, ocean beyond the terrace (distinct from hero photography) |
 
 Each CDN URL follows the pattern
@@ -31,3 +34,8 @@ The discovery photograph is lazy-loaded below the hero with separate
 desktop (16:9) and mobile (4:5) crops via CSS object-position; hotspot
 coordinates in `src/data/propertyDiscovery.ts` are calibrated to those
 crops. No video assets are used.
+
+Phase 3 villa covers use separate desktop (4:3/5:4) and mobile portrait
+(4:5) CDN crops with per-villa object-position in `src/data/villas.ts`;
+gallery photographs are lazy-loaded and captioned generically
+(Exterior / Interior / Terrace / Detail) as demonstration imagery.

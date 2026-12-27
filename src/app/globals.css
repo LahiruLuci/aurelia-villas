@@ -219,6 +219,28 @@ body {
 .selector-scroll { scrollbar-width: none; }
 .selector-scroll::-webkit-scrollbar { display: none; }
 
+/* Phase 03 — villa collection */
+:root {
+  --sand-soft: #ede9df;
+  --divider-warm: #d8d4c9;
+}
+.collection-headline {
+  font-size: clamp(3.25rem, 1.8rem + 4.4vw, 6.875rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  font-weight: 300;
+}
+@media (max-width: 767px) {
+  .collection-headline { font-size: clamp(2.75rem, 13vw, 3.75rem); line-height: 1.05; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .collection-headline { font-size: clamp(3.75rem, 9vw, 5rem); }
+}
+.villa-cover-img { object-position: var(--pos, 50% 50%); }
+@media (max-width: 767px) {
+  .villa-cover-img { object-position: var(--pos-m, 50% 50%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .scroll-line, .hero-progress-fill, .hotspot-ring { animation: none; }

@@ -9,6 +9,7 @@ import { HeroSection } from "@/components/hero/HeroSection";
 import { ReservationPanel } from "@/components/booking/ReservationPanel";
 import { VillaPreviewPanel } from "@/components/villas/VillaPreviewPanel";
 import { DiscoverySection } from "@/components/discovery/DiscoverySection";
+import { VillaCollection } from "@/components/villas/VillaCollection";
 
 export function AureliaExperience() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -16,9 +17,11 @@ export function AureliaExperience() {
   const [villasOpen, setVillasOpen] = useState(false);
   const [selectedVilla, setSelectedVilla] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const [collectionOverlay, setCollectionOverlay] = useState(false);
   const lastFocus = useRef<HTMLElement | null>(null);
 
-  const anyOverlay = menuOpen || reservationOpen || villasOpen;
+  const anyOverlay =
+    menuOpen || reservationOpen || villasOpen || collectionOverlay;
 
   /* Scrolled navigation state */
   useEffect(() => {
@@ -36,7 +39,7 @@ export function AureliaExperience() {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
-      lastFocus.current?.focus?.();
+      lastFocus.current?.focus?.({ preventScroll: true });
     }
     return () => {
       document.body.style.overflow = "";
@@ -89,6 +92,12 @@ export function AureliaExperience() {
         {/* Phase 02 — THE AURELIA EXPERIENCE discovery section.
             Keeps the #discover anchor for the hero scroll indicator. */}
         <DiscoverySection onExploreVillas={() => setVillasOpen(true)} />
+
+        {/* Phase 03 — THE VILLA COLLECTION interactive showcase. */}
+        <VillaCollection
+          onReserve={(id) => openReservation(id)}
+          onOverlayChange={setCollectionOverlay}
+        />
       </main>
 
       <footer className="border-t border-ocean/10 bg-ivory px-[var(--page-pad)] py-10 text-ocean">

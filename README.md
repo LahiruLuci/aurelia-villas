@@ -10,12 +10,19 @@ cinematic three-scene hero with synchronised sample testimonials,
 pointer/scroll motion, villa preview panel and a functional reservation
 inquiry panel.
 
-**Phase 2 (this release):** THE AURELIA EXPERIENCE discovery section below
-the hero — editorial introduction ("A little closer to paradise."), a
+**Phase 2:** THE AURELIA EXPERIENCE discovery section below the hero —
+editorial introduction ("A little closer to paradise."), a
 scroll-controlled expanding property photograph, interactive hotspots
-(pool / villas / gardens / ocean) with a desktop information panel and
-mobile bottom sheet + feature selector, and a quiet closing action that
-opens the villa preview. Remaining homepage sections come later.
+(pool / villas / terrace) with a desktop information panel and mobile
+panel + feature selector, and a quiet closing action that opens the
+villa preview.
+
+**Phase 3 (this release):** THE VILLA COLLECTION interactive showcase
+("Find your kind of escape.") — editorial villa selector with sliding
+underline, cinematic layered photograph transitions, up-next preview,
+per-villa galleries, detail drawer and reservation preselection, with a
+dedicated swipeable mobile experience. Remaining homepage sections come
+later.
 
 ## Stack
 
@@ -55,7 +62,7 @@ Brand content is separated from components. Edit these files only:
 | Menu items (future sections are "coming soon" until built) | `src/config/navigation.ts` |
 | Hero slides: headlines, copy, CTA, photographs, overlay strength | `src/data/heroSlides.ts` |
 | Guest testimonials (replace samples with verified reviews) | `src/data/testimonials.ts` |
-| Villa names, lines, details, photographs | `src/data/villas.ts` |
+| Villa collection: names, categories, copy, capacities, amenities, cover + gallery photographs (single source of truth for showcase, preview panel and reservation) | `src/data/villas.ts` |
 | Discovery section copy, property photograph, hotspot titles/descriptions/coordinates | `src/data/propertyDiscovery.ts` (recalibrate hotspot % coordinates against any new photograph, desktop and mobile crops separately) |
 | Colours and typography scale | `src/app/globals.css` (`:root` variables) |
 | Fonts | `src/app/layout.tsx` |
