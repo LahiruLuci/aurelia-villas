@@ -16,7 +16,7 @@ type Props = {
 /**
  * One refined information panel belonging to the photograph.
  * Desktop: deep-evergreen panel floating inside the image, positioned
- * away from the active marker. Mobile: ivory bottom sheet over the
+ * away from the active marker. Mobile: ivory panel below the
  * lower photograph with prev/next navigation and safe-area padding.
  */
 export function PropertyFeaturePanel({
@@ -40,7 +40,7 @@ export function PropertyFeaturePanel({
               "absolute bottom-8 hidden w-[min(350px,38%)] rounded-[3px] bg-ocean px-8 py-8 text-ivory lg:block",
               hotspot.panelSide === "left" ? "left-8" : "right-8",
             )
-          : "absolute inset-x-0 bottom-0 max-h-[46%] overflow-y-auto rounded-t-[4px] bg-ivory px-6 pt-6 text-ocean lg:hidden",
+          : "relative rounded-t-[4px] bg-ivory px-6 pt-6 text-ocean lg:hidden",
       )}
       style={
         desktop
@@ -64,11 +64,17 @@ export function PropertyFeaturePanel({
           onClick={onClose}
           aria-label={`Close ${hotspot.title} details`}
           className={cx(
-            "-mr-2 -mt-2 flex h-10 w-10 items-center justify-center rounded-full transition-colors",
-            desktop ? "text-ivory/80 hover:text-ivory" : "text-ocean/70 hover:text-ocean",
+            "-mr-2 -mt-2 flex h-11 w-11 items-center justify-center rounded-full transition-colors",
+            desktop
+              ? "text-ivory/80 hover:text-ivory"
+              : "text-ocean/70 hover:text-ocean",
           )}
         >
-          <X className="h-[18px] w-[18px]" strokeWidth={1.25} aria-hidden="true" />
+          <X
+            className="h-[18px] w-[18px]"
+            strokeWidth={1.25}
+            aria-hidden="true"
+          />
         </button>
       </div>
 
@@ -78,11 +84,11 @@ export function PropertyFeaturePanel({
           "panel-item mt-4 block h-px w-10",
           desktop ? "bg-gold" : "bg-gold-deep",
         )}
-        style={{ animationDelay: "0.14s" }}
+        style={{ animationDelay: "0.07s" }}
       />
       <h3
         className="panel-item font-display mt-4 text-[1.9rem] font-light leading-[1.08]"
-        style={{ animationDelay: "0.2s" }}
+        style={{ animationDelay: "0.09s" }}
       >
         {hotspot.title}
       </h3>
@@ -91,14 +97,14 @@ export function PropertyFeaturePanel({
           "panel-item mt-3 text-[0.92rem] leading-[1.75]",
           desktop ? "text-sand/90" : "text-body-green",
         )}
-        style={{ animationDelay: "0.28s" }}
+        style={{ animationDelay: "0.11s" }}
       >
         {hotspot.description}
       </p>
 
       <div
         className="panel-item mt-6 flex items-center justify-between gap-4"
-        style={{ animationDelay: "0.36s" }}
+        style={{ animationDelay: "0.13s" }}
       >
         {hotspot.action && hotspot.actionLabel ? (
           <button
@@ -126,26 +132,34 @@ export function PropertyFeaturePanel({
             onClick={onPrev}
             aria-label="Previous feature"
             className={cx(
-              "flex h-10 w-10 items-center justify-center rounded-full border transition-colors",
+              "flex h-11 w-11 items-center justify-center rounded-full border transition-colors",
               desktop
-                ? "border-ivory/25 text-ivory/85 hover:border-ivory/60"
+                ? "border-ivory/55 text-ivory/85 hover:border-ivory/60"
                 : "border-ocean/20 text-ocean/80 hover:border-ocean/50",
             )}
           >
-            <ArrowLeft className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
+            <ArrowLeft
+              className="h-4 w-4"
+              strokeWidth={1.25}
+              aria-hidden="true"
+            />
           </button>
           <button
             type="button"
             onClick={onNext}
             aria-label="Next feature"
             className={cx(
-              "flex h-10 w-10 items-center justify-center rounded-full border transition-colors",
+              "flex h-11 w-11 items-center justify-center rounded-full border transition-colors",
               desktop
-                ? "border-ivory/25 text-ivory/85 hover:border-ivory/60"
+                ? "border-ivory/55 text-ivory/85 hover:border-ivory/60"
                 : "border-ocean/20 text-ocean/80 hover:border-ocean/50",
             )}
           >
-            <ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
+            <ArrowRight
+              className="h-4 w-4"
+              strokeWidth={1.25}
+              aria-hidden="true"
+            />
           </button>
         </span>
       </div>

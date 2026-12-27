@@ -33,7 +33,7 @@ export function DiscoverySection({
         defaults: { ease: EASE.expo },
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 72%",
+          start: "top 86%",
           once: true,
         },
       });
@@ -49,18 +49,18 @@ export function DiscoverySection({
         )
         .from(
           "[data-discovery='line']",
-          { yPercent: 115, duration: 1.25, stagger: 0.13 },
+          { yPercent: 115, duration: 0.85, stagger: 0.09 },
           0.15,
         )
         .from(
           "[data-discovery='copy']",
           { autoAlpha: 0, y: 28, duration: 0.9 },
-          0.55,
+          0.27,
         )
         .from(
           "[data-discovery='action']",
           { autoAlpha: 0, y: 20, duration: 0.8 },
-          0.7,
+          0.38,
         );
 
       /* Botanical frond stroke-draw */
@@ -77,7 +77,7 @@ export function DiscoverySection({
             ease: "power2.out",
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: "top 72%",
+              start: "top 86%",
               once: true,
             },
           },
@@ -96,7 +96,7 @@ export function DiscoverySection({
         },
       });
     },
-    { scope: sectionRef, dependencies: [reducedMotion] },
+    { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true },
   );
 
   return (
