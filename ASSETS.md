@@ -95,3 +95,31 @@ real property photography before commercial launch.
   pavilion; compromise — no ocean in frame).
 - Morning Stillness: `photo-1544367567-0f2fcb009e0b` (yoga silhouette
   beside the ocean at sunrise).
+
+## Phase 07 — Beyond Aurelia / Discover Sri Lanka (remote Pexels CDN)
+
+Licence: Pexels License (free commercial use, no attribution required).
+Photographs are served from the Pexels CDN (`images.pexels.com`) through
+the same responsive loader as Unsplash; desktop and mobile portrait crops
+use CDN parameters with per-destination object-position in
+`src/data/experiences.ts`. Replace with the property's own destination
+photography before commercial launch.
+
+| Destination | Pexels photo ID | Subject |
+| --- | --- | --- |
+| The Wild South — Yala National Park | `26847447` | Sri Lankan elephant among green foliage in Yala |
+| Beneath the Blue — Mirissa | `35637889` | Coconut Tree Hill bay, palms and turquoise water, Mirissa |
+| Echoes of History — Galle Fort | `39422968` | White Galle Fort lighthouse with palm trees |
+| A Moment in Nature — Kanneliya Rainforest | `29352864` | Stream over rocks beneath rainforest canopy |
+| The Art of Tea — Southern Tea Country | `15275027` | Terraced tea rows on a Sri Lankan hillside |
+| Chasing the Sunset — Southern Coast | `319976` | Golden sunset with palm silhouettes, Unawatuna |
+
+Authenticity notes: the rainforest photograph was taken at Illukkumbura
+in Sri Lanka's Central Province, not inside Kanneliya Rainforest itself;
+it shows the same kind of lowland rainforest stream and canopy. The tea
+photograph shows terraced tea rows in Sri Lanka, but the exact estate is
+not specified by the source and it is not verified as southern
+low-country tea. The sunset photograph is Unawatuna on the southern
+coast, captioned generically as Southern Coast. No distances, travel
+times, prices or wildlife-sighting guarantees are claimed anywhere in
+the section.

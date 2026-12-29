@@ -44,13 +44,23 @@ synchronised photograph transitions, a parchment sample-menu booklet
 (five categories, no prices) and a private dining enquiry with preview
 and copy. Content lives in `src/data/dining.ts`.
 
-**Phase 6 (this release):** THE WELLNESS SANCTUARY — natural-linen
+**Phase 6:** THE WELLNESS SANCTUARY — natural-linen
 editorial section ("The luxury of slowing down.") with an arch-shaped
 photograph reveal, original botanical line art, an optional 30-second
 breathing moment, and a "How would you like to feel?" ritual selector
 (four configurable rituals, details drawer, wellness enquiry with
-preview and copy). Content lives in `src/data/wellness.ts`. Remaining
-homepage sections come later.
+preview and copy). Content lives in `src/data/wellness.ts`.
+
+**Phase 7 (this release):** BEYOND AURELIA — DISCOVER SRI LANKA, an
+ivory editorial section ("Beyond the villa. Into the island.") with a
+pinned horizontal journey through six configurable Sri Lanka
+destinations on desktop (progress route line, arrows, skip, internal
+parallax, Explore cursor), a native swipe gallery on touch/small
+screens, immersive destination details, and an island-journey enquiry
+with multi-select experiences, preview and copy. Content lives in
+`src/data/experiences.ts`; photography is from the Pexels CDN (see
+`ASSETS.md` for sources and authenticity notes). Remaining homepage
+sections come later.
 
 ## Stack
 
@@ -59,7 +69,7 @@ homepage sections come later.
 - GSAP + ScrollTrigger + `@gsap/react` (primary animation engine)
 - Lucide React icons
 - Cormorant Garamond + Manrope via `next/font`
-- Photography from the Unsplash CDN (see `ASSETS.md`)
+- Photography from the Unsplash and Pexels CDNs (see `ASSETS.md`)
 
 ## Run it
 

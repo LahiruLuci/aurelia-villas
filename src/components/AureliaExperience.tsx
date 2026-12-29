@@ -13,6 +13,7 @@ import { VillaCollection } from "@/components/villas/VillaCollection";
 import { DayExperience } from "@/components/day-experience/DayExperience";
 import { DiningSection } from "@/components/dining/DiningSection";
 import { WellnessSection } from "@/components/wellness/WellnessSection";
+import { ExperiencesSection } from "@/components/experiences/ExperiencesSection";
 
 export function AureliaExperience() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -23,10 +24,11 @@ export function AureliaExperience() {
   const [collectionOverlay, setCollectionOverlay] = useState(false);
   const [diningOverlay, setDiningOverlay] = useState(false);
   const [wellnessOverlay, setWellnessOverlay] = useState(false);
+  const [experiencesOverlay, setExperiencesOverlay] = useState(false);
   const lastFocus = useRef<HTMLElement | null>(null);
 
   const anyOverlay =
-    menuOpen || reservationOpen || villasOpen || collectionOverlay || diningOverlay || wellnessOverlay;
+    menuOpen || reservationOpen || villasOpen || collectionOverlay || diningOverlay || wellnessOverlay || experiencesOverlay;
 
   /* Scrolled navigation state */
   useEffect(() => {
@@ -81,6 +83,13 @@ export function AureliaExperience() {
             .getElementById("wellness")
             ?.scrollIntoView({ behavior: "smooth" });
         }, 420);
+      } else if (action === "experiences") {
+        setMenuOpen(false);
+        window.setTimeout(() => {
+          document
+            .getElementById("experiences")
+            ?.scrollIntoView({ behavior: "smooth" });
+        }, 420);
       } else if (action === "reserve") {
         openReservation();
       }
@@ -127,6 +136,9 @@ export function AureliaExperience() {
 
         {/* Phase 06 — THE WELLNESS SANCTUARY. */}
         <WellnessSection onOverlayChange={setWellnessOverlay} />
+
+        {/* Phase 07 — BEYOND AURELIA Sri Lanka experiences. */}
+        <ExperiencesSection onOverlayChange={setExperiencesOverlay} />
       </main>
 
       <footer className="border-t border-ocean/10 bg-ivory px-[var(--page-pad)] py-10 text-ocean">
