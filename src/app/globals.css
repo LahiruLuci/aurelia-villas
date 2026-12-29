@@ -267,3 +267,13 @@ body {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Phase 09 map labels: SVG user units, enlarged on small screens. */
+.loc-map-label { font-size: 11px; }
+.loc-map-sub { font-size: 15px; }
+.loc-ocean-label { font-size: 17px; }
+@media (max-width: 767px) {
+  .loc-map-label { font-size: 15px; }
+  .loc-map-sub { font-size: 19px; }
+  .loc-ocean-label { font-size: 21px; }
+}

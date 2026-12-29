@@ -134,3 +134,23 @@ magazine layout; the full collection is browsable in the viewer across
 The Villas (5), By the Water (5), The Table (5), Stillness (4) and
 Island Life (5). No new sources were introduced. Captions are editorial
 and generic; replace with the property's own photography before launch.
+
+## Phase 09 — The Journey to Aurelia (location)
+
+Map outline: Sri Lanka polygon from **Natural Earth** (public domain),
+via the world-atlas TopoJSON distribution (`countries-50m`), projected
+equirectangularly with cos(latitude) correction into SVG in
+`src/data/locations.ts`. Markers are projected from real coordinates
+(Bandaranaike International Airport, Colombo, Galle, Mirissa, Kandy).
+Aurelia itself is a fictional demonstration: the destination is only a
+broad southern-coastal region, routes are illustrative, and no address,
+distances, durations or directions are shown. Set
+`propertyLocation.isDemo = false` with a real address/coordinates in
+`src/data/locations.ts` to enable Google Maps directions.
+
+Arrival photography: Colombo skyline/Lotus Tower Pexels `33511789`,
+Kandy Lake sunrise Pexels `39797656` (both visually verified genuine),
+Galle Fort lighthouse Pexels `39422968` and Mirissa bay Pexels
+`35637889` reused from Phase 07; the airport arrival frame reuses the
+timber-villa-at-dusk Unsplash photo (`1600585154340-be6161a56a0c`)
+captioned as the retreat arrival, not as the airport.

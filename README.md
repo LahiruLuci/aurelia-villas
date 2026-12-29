@@ -125,6 +125,16 @@ pre-filled WhatsApp inquiry. While it is empty, guests see an inquiry
 preview with a copy button — nothing is sent, and no availability or
 booking is ever falsely confirmed.
 
+## Location / arrival (Phase 09)
+
+`src/data/locations.ts` holds the illustrated Sri Lanka map (Natural
+Earth outline), arrival points with real coordinates, and the property
+location config. It ships in demonstration mode (`isDemo: true`):
+illustrative southern-coastal region and routes, no invented address,
+distances or directions. A real owner sets `isDemo: false` plus a real
+address/coordinates (and optional verified distance/duration per
+arrival point) to enable the Google Maps directions action.
+
 ## Important limitations (demonstration build)
 
 - **Fictional brand.** Aurelia does not exist; the site is set to `noindex`

@@ -1,4 +1,4 @@
-export type NavAction = "home" | "villas" | "dining" | "wellness" | "experiences" | "gallery" | "reserve" | "soon";
+export type NavAction = "home" | "villas" | "dining" | "wellness" | "experiences" | "gallery" | "location" | "reserve" | "soon";
 
 export interface NavItem {
   label: string;
@@ -19,5 +19,6 @@ export const navigation: NavItem[] = [
   { label: "Dining", action: "dining" },
   { label: "Wellness", action: "wellness" },
   { label: "Gallery", action: "gallery" },
+  { label: "Location", action: "location" },
   { label: "Contact", action: "reserve" },
 ];
