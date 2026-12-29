@@ -307,3 +307,26 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .footer-wordmark-glow { display: none; }
 }
+
+[data-hero-testimonial] {
+  isolation: isolate;
+  text-shadow: 0 1px 5px #071b19;
+}
+[data-hero-testimonial]::before {
+  content: "";
+  position: absolute;
+  inset: -20% -14%;
+  background: radial-gradient(ellipse, #071b1999, transparent 72%);
+  z-index: -1;
+  pointer-events: none;
+}
+[data-testimonial-author] p { color: var(--ivory); }
+#connect { scroll-margin-top: var(--nav-h); }
+@media (width < 40rem) {
+  .day-stop { translate: none; text-align: center; }
+  .day-stop .label-caps { font-size: clamp(10px, 2.6vw, 12px); letter-spacing: .02em; }
+  .field { min-width: 0; font-size: 16px; min-height: 44px; }
+}
+@media (width < 23rem) {
+  :is(label, div):has(> .field[type="date"]) { grid-column: 1 / -1; }
+}

@@ -6,7 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { FullscreenMenu } from "@/components/layout/FullscreenMenu";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { ReservationPanel } from "@/components/booking/ReservationPanel";
-import { VillaPreviewPanel } from "@/components/villas/VillaPreviewPanel";
+import { hasContact } from "@/config/navigation";
 import { DiscoverySection } from "@/components/discovery/DiscoverySection";
 import { VillaCollection } from "@/components/villas/VillaCollection";
 import { DayExperience } from "@/components/day-experience/DayExperience";
@@ -22,7 +22,6 @@ import type { ReservationInquiry } from "@/types/booking";
 export function AureliaExperience() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [reservationOpen, setReservationOpen] = useState(false);
-  const [villasOpen, setVillasOpen] = useState(false);
   /* Single source of truth for every reservation surface (Phase 10):
      final bar, reservation panel and villa collection preselection. */
   const [inquiry, setInquiry] = useState<ReservationInquiry>({
@@ -44,7 +43,7 @@ export function AureliaExperience() {
   const lastFocus = useRef<HTMLElement | null>(null);
 
   const anyOverlay =
-    menuOpen || reservationOpen || villasOpen || collectionOverlay || diningOverlay || wellnessOverlay || experiencesOverlay || galleryOverlay || locationOverlay || reservationBarOverlay;
+    menuOpen || reservationOpen || collectionOverlay || diningOverlay || wellnessOverlay || experiencesOverlay || galleryOverlay || locationOverlay || reservationBarOverlay;
 
   /* Scrolled navigation state */
   useEffect(() => {
@@ -72,67 +71,33 @@ export function AureliaExperience() {
   const openReservation = useCallback((villaId = "") => {
     if (villaId) setInquiry((current) => ({ ...current, villaId }));
     setMenuOpen(false);
-    setVillasOpen(false);
     setReservationOpen(true);
   }, []);
 
-  const onNavAction = useCallback(
-    (action: NavAction) => {
-      if (action === "home") {
-        setMenuOpen(false);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (action === "villas") {
-        setMenuOpen(false);
-        setVillasOpen(true);
-      } else if (action === "dining") {
-        setMenuOpen(false);
-        // Wait for the menu scroll-lock to release before scrolling.
-        window.setTimeout(() => {
-          document
-            .getElementById("dining")
-            ?.scrollIntoView({ behavior: "smooth" });
-        }, 420);
-      } else if (action === "wellness") {
-        setMenuOpen(false);
-        window.setTimeout(() => {
-          document
-            .getElementById("wellness")
-            ?.scrollIntoView({ behavior: "smooth" });
-        }, 420);
-      } else if (action === "experiences") {
-        setMenuOpen(false);
-        window.setTimeout(() => {
-          document
-            .getElementById("experiences")
-            ?.scrollIntoView({ behavior: "smooth" });
-        }, 420);
-      } else if (action === "gallery") {
-        setMenuOpen(false);
-        window.setTimeout(() => {
-          document
-            .getElementById("gallery")
-            ?.scrollIntoView({ behavior: "smooth" });
-        }, 420);
-      } else if (action === "location") {
-        setMenuOpen(false);
-        window.setTimeout(() => {
-          document
-            .getElementById("location")
-            ?.scrollIntoView({ behavior: "smooth" });
-        }, 420);
-      } else if (action === "contact") {
-        setMenuOpen(false);
-        window.setTimeout(() => {
-          document
-            .getElementById("contact")
-            ?.scrollIntoView({ behavior: "smooth" });
-        }, 420);
-      } else if (action === "reserve") {
-        openReservation();
-      }
-    },
-    [openReservation],
-  );
+  const [destination, setDestination] = useState<NavAction | null>(null);
+
+  // Navigate after the menu releases the page scroll lock.
+  useEffect(() => {
+    if (!destination || anyOverlay) return;
+    const frame = requestAnimationFrame(() => {
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant" : "smooth";
+      if (destination === "home") window.scrollTo({ top: 0, behavior });
+      else document.getElementById(destination)?.scrollIntoView({ behavior });
+      setDestination(null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [destination, anyOverlay]);
+
+  const onNavAction = useCallback((action: NavAction) => {
+    if (action === "soon") return;
+    if (action === "reserve" || (action === "contact" && !hasContact)) {
+      openReservation();
+      return;
+    }
+    setMenuOpen(false);
+    setDestination(action);
+  }, [openReservation]);
 
   return (
     <>
@@ -141,7 +106,7 @@ export function AureliaExperience() {
         menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen((o) => !o)}
         onReserve={() => openReservation()}
-        onHome={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onHome={() => onNavAction("home")}
       />
       <FullscreenMenu
         open={menuOpen}
@@ -152,12 +117,12 @@ export function AureliaExperience() {
       <main>
         <HeroSection
           overlaysOpen={anyOverlay}
-          onExplore={() => setVillasOpen(true)}
+          onExplore={() => onNavAction("villas")}
         />
 
         {/* Phase 02 — THE AURELIA EXPERIENCE discovery section.
             Keeps the #discover anchor for the hero scroll indicator. */}
-        <DiscoverySection onExploreVillas={() => setVillasOpen(true)} />
+        <DiscoverySection onExploreVillas={() => onNavAction("villas")} />
 
         {/* Phase 03 — THE VILLA COLLECTION interactive showcase. */}
         <VillaCollection
@@ -195,11 +160,6 @@ export function AureliaExperience() {
       {/* Phase 10 — signature luxury footer (id="contact"). */}
       <Footer onReserve={() => openReservation()} />
 
-      <VillaPreviewPanel
-        open={villasOpen}
-        onClose={() => setVillasOpen(false)}
-        onReserve={(id) => openReservation(id)}
-      />
       <ReservationPanel
         open={reservationOpen}
         value={inquiry}

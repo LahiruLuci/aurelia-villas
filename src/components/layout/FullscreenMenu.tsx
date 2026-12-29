@@ -23,6 +23,7 @@ export function FullscreenMenu({
 
   useEffect(() => {
     if (!open) return;
+    panelRef.current?.scrollTo(0, 0);
     const t = setTimeout(() => firstRef.current?.focus({ preventScroll: true }), 450);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -35,10 +36,10 @@ export function FullscreenMenu({
         const last = focusables[focusables.length - 1];
         if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
-          last.focus({ preventScroll: true });
+          last.focus();
         } else if (!e.shiftKey && document.activeElement === last) {
           e.preventDefault();
-          first.focus({ preventScroll: true });
+          first.focus();
         }
       }
     };
@@ -56,10 +57,10 @@ export function FullscreenMenu({
       data-open={open}
       aria-hidden={!open}
       inert={!open}
-      className="curtain fixed inset-0 z-40 bg-evergreen text-ivory"
+      className="curtain fixed inset-0 z-40 overflow-y-auto overscroll-contain scroll-pt-[var(--nav-h)] bg-evergreen text-ivory"
     >
-      <div className="mx-auto grid h-full w-full max-w-[2560px] grid-cols-1 px-[var(--page-pad)] pb-10 pt-[calc(var(--nav-h)+env(safe-area-inset-top)+1.5rem)] lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-        <nav aria-label="Primary" className="flex min-h-0 flex-col justify-center">
+      <div className="mx-auto grid min-h-full w-full max-w-[2560px] grid-cols-1 px-[var(--page-pad)] pb-10 pt-[calc(var(--nav-h)+env(safe-area-inset-top)+1.5rem)] lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+        <nav aria-label="Primary" className="flex flex-col justify-center">
           <p className="label-caps mb-6 flex items-center gap-4 text-gold-light/90">
             <span className="h-px w-10 bg-gold/70" aria-hidden />
             {siteConfig.location}
@@ -71,10 +72,10 @@ export function FullscreenMenu({
                 <li
                   key={item.label}
                   className={cx(
-                    "transition-all duration-700",
+                    "transition-all duration-500",
                     open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
                   )}
-                  style={{ transitionDelay: open ? `${250 + i * 70}ms` : "0ms" }}
+                  style={{ transitionDelay: open ? `${120 + i * 35}ms` : "0ms" }}
                 >
                   <button
                     ref={i === 0 ? firstRef : undefined}
@@ -91,7 +92,7 @@ export function FullscreenMenu({
                     </span>
                     <span
                       className={cx(
-                        "font-display text-[clamp(2rem,6.5vh,3.6rem)] font-light leading-[1.12] transition-transform duration-500",
+                        "font-display text-[clamp(1.5rem,min(5svh,7vw),3.25rem)] font-light leading-[1.12] transition-transform duration-500",
                         !soon && "group-hover:translate-x-2 group-hover:italic",
                       )}
                     >
@@ -116,14 +117,14 @@ export function FullscreenMenu({
           </ul>
           <div
             className={cx(
-              "mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-ivory/15 pt-6 transition-all delay-700 duration-700",
+              "mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-ivory/15 pt-6 transition-all delay-300 duration-500",
               open ? "opacity-100" : "opacity-0",
             )}
           >
             <button
               type="button"
               onClick={() => onAction("reserve")}
-              className="link-line label-caps cursor-pointer text-ivory"
+              className="link-line label-caps min-h-11 cursor-pointer text-ivory"
             >
               Reserve a Stay
             </button>

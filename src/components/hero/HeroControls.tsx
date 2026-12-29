@@ -25,7 +25,7 @@ export function HeroControls({
   onProgressEnd: () => void;
 }) {
   const btn =
-    "flex h-11 w-11 cursor-pointer items-center justify-center text-ivory/85 transition-colors duration-300 hover:text-ivory";
+    "flex h-11 w-11 cursor-pointer items-center justify-center text-ivory transition-colors duration-300 hover:text-ivory";
   return (
     <div className="flex items-center gap-1 sm:gap-2" aria-label="Hero slides">
       <span className="text-[0.72rem] font-medium tracking-[0.2em] text-ivory" aria-hidden>
@@ -50,10 +50,10 @@ export function HeroControls({
       </span>
       <div className="ml-2 flex items-center sm:ml-4">
         <button type="button" onClick={onPrev} aria-label="Previous slide" className={btn}>
-          <ArrowLeft className="h-[1.1rem] w-[1.1rem]" strokeWidth={1.25} aria-hidden />
+          <ArrowLeft className="h-[1.1rem] w-[1.1rem]" strokeWidth={1.65} aria-hidden />
         </button>
         <button type="button" onClick={onNext} aria-label="Next slide" className={btn}>
-          <ArrowRight className="h-[1.1rem] w-[1.1rem]" strokeWidth={1.25} aria-hidden />
+          <ArrowRight className="h-[1.1rem] w-[1.1rem]" strokeWidth={1.65} aria-hidden />
         </button>
         <button
           type="button"
@@ -63,9 +63,9 @@ export function HeroControls({
           className={btn}
         >
           {paused ? (
-            <Play className="h-4 w-4" strokeWidth={1.25} aria-hidden />
+            <Play className="h-4 w-4" strokeWidth={1.65} aria-hidden />
           ) : (
-            <Pause className="h-4 w-4" strokeWidth={1.25} aria-hidden />
+            <Pause className="h-4 w-4" strokeWidth={1.65} aria-hidden />
           )}
         </button>
       </div>

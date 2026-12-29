@@ -45,7 +45,7 @@ export function Navbar({
             aria-expanded={menuOpen}
             aria-controls="fullscreen-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="group flex min-h-11 cursor-pointer items-center gap-3 pr-2"
+            className="group flex min-h-11 min-w-11 cursor-pointer items-center gap-3 pr-2"
           >
             <span className="relative block h-3 w-7" aria-hidden>
               <span
@@ -83,14 +83,14 @@ export function Navbar({
             type="button"
             onClick={onReserve}
             className={cx(
-              "btn-fill group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[2px] border px-3.5 py-2.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] transition-colors duration-500 sm:px-6 sm:text-[0.72rem]",
+              "btn-fill group inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[2px] border px-3.5 py-2.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] transition-colors duration-500 sm:px-6 sm:text-[0.72rem]",
               light
                 ? "border-ivory/70 text-ivory hover:text-ocean focus-visible:text-ocean"
                 : "btn-fill-dark border-ocean/60 text-ocean hover:text-ivory focus-visible:text-ivory",
             )}
           >
-            <span className="hidden min-[420px]:inline">Reserve a Stay</span>
-            <span className="min-[420px]:hidden">Reserve</span>
+            <span className="hidden sm:inline">Reserve a Stay</span>
+            <span className="sm:hidden">Reserve</span>
             <ArrowUpRight
               className="btn-arrow h-3.5 w-3.5 shrink-0"
               strokeWidth={1.25}

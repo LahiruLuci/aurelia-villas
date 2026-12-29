@@ -406,7 +406,7 @@ export function DayExperience() {
                 onPointerMove={onTimelinePointer}
                 onPointerUp={onTimelinePointer}
                 onPointerCancel={onTimelinePointer}
-                className="relative h-12 cursor-pointer touch-pan-y"
+                className="relative mx-[10%] h-12 cursor-pointer sm:mx-0 touch-pan-y"
               >
                 <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-ivory/40" aria-hidden />
                 <div
@@ -435,7 +435,7 @@ export function DayExperience() {
                 </div>
               </div>
 
-              <div className="relative mt-1 h-12">
+              <div className="relative mt-1 grid h-12 grid-cols-5 sm:block">
                 {dayChapters.map((ch, i) => {
                   const pct = (i / (dayChapters.length - 1)) * 100;
                   const align =
@@ -450,8 +450,8 @@ export function DayExperience() {
                       type="button"
                       onClick={() => scrollToProgress(i / (dayChapters.length - 1), true)}
                       aria-current={i === chapter ? "true" : undefined}
-                      className={`absolute top-0 min-h-11 px-1 py-1 transition-opacity duration-500 ${align} ${
-                        i === chapter ? "opacity-100" : "opacity-65 hover:opacity-90"
+                      className={`day-stop min-h-11 min-w-0 py-1 transition-opacity duration-500 sm:absolute sm:top-0 sm:px-1 ${align} ${
+                        i === chapter ? "opacity-100" : "opacity-90 hover:opacity-100"
                       }`}
                       style={{ left: `${pct}%` }}
                     >
@@ -459,7 +459,7 @@ export function DayExperience() {
                         <span className="md:hidden">{ch.shortName}</span>
                         <span className="hidden md:inline">{ch.name}</span>
                       </span>
-                      <span className="mt-1 hidden text-[11px] tabular-nums opacity-75 sm:block">
+                      <span className="mt-1 hidden whitespace-nowrap text-xs tabular-nums sm:block">
                         {formatClock(ch.minutes)}
                       </span>
                     </button>
@@ -473,7 +473,7 @@ export function DayExperience() {
                 <button
                   type="button"
                   onClick={skip}
-                  className="label-caps min-h-11 px-2 opacity-70 transition-opacity hover:opacity-100"
+                  className="label-caps min-h-11 px-2 opacity-95 transition-opacity hover:opacity-100"
                 >
                   Skip experience →
                 </button>
