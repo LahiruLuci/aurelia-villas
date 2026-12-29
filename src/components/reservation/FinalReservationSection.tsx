@@ -297,7 +297,7 @@ export function FinalReservationSection({
   return (
     <section id="reserve" ref={sectionRef} className="bg-[#f3efe5]">
       <div data-closing-frame className="relative overflow-hidden bg-evergreen">
-        <div className="relative h-[86svh] min-h-[34rem] md:h-[92svh]">
+        <div className="relative h-[86svh] min-h-[34rem] md:h-[92svh] md:min-h-[46.5rem]">
           {/* Responsive picture: only one closing photograph downloads. */}
           <picture>
             <source
