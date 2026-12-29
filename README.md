@@ -135,6 +135,18 @@ distances or directions. A real owner sets `isDemo: false` plus a real
 address/coordinates (and optional verified distance/duration per
 arrival point) to enable the Google Maps directions action.
 
+## Final reservation & footer (Phase 10)
+
+The closing section (`#reserve`) and signature footer (`#contact`)
+complete the homepage. One inquiry state (dates, guests, preferred villa,
+message) is shared by the floating reservation bar, the reservation
+panel and villa-collection preselection — edit capacities in
+`src/data/villas.ts`, the closing photograph and footer/contact/social/
+legal configuration in `src/config/site.ts`. The custom date-range
+calendar validates against the property timezone (`Asia/Colombo`) and
+never implies real availability, prices or confirmation; with no
+WhatsApp number configured it produces a copyable enquiry preview.
+
 ## Important limitations (demonstration build)
 
 - **Fictional brand.** Aurelia does not exist; the site is set to `noindex`

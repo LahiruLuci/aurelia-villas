@@ -154,3 +154,14 @@ Galle Fort lighthouse Pexels `39422968` and Mirissa bay Pexels
 `35637889` reused from Phase 07; the airport arrival frame reuses the
 timber-villa-at-dusk Unsplash photo (`1600585154340-be6161a56a0c`)
 captioned as the retreat arrival, not as the airport.
+
+## Phase 10 — Final reservation & footer
+
+Closing photograph: Unsplash `photo-1571003123894-1f0594d2b5d9`
+(Unsplash License) — infinity pool and cabanas at blue hour with palm
+silhouettes over a calm ocean horizon, visually inspected. Distinct
+from the hero frames; previously used small in the Sunset Villa gallery.
+Served as a responsive `<picture>` (portrait crop on mobile) from
+`siteConfig.closing` in `src/config/site.ts`. No new contact, social or
+legal details were invented: the footer Connect column and privacy/terms
+links render only when configured in `src/config/site.ts`.

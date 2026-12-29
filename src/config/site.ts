@@ -29,6 +29,28 @@ export const siteConfig = {
     instagram: "",
     facebook: "",
   },
+  /** Property-local timezone for all date validation. */
+  timezone: "Asia/Colombo",
+  /** Phase 10 closing invitation photograph (Unsplash CDN, see ASSETS.md). */
+  closing: {
+    image:
+      "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?q=80&w=2400&h=1350&auto=format&fit=crop",
+    mobileImage:
+      "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?q=80&w=1080&h=1350&auto=format&fit=crop",
+    alt: "Infinity pool and cabanas at blue hour, palms silhouetted above a calm ocean horizon",
+  },
+  footer: {
+    statement:
+      "A private collection of oceanfront villas, shaped by the quiet beauty of Sri Lanka’s southern coast.",
+    locationLabel: "SOUTHERN COAST · SRI LANKA",
+    disclosure:
+      "Aurelia is a fictional hospitality concept created for demonstration purposes. Property details, guest reflections and experiences are illustrative.",
+    /** Only rendered when real pages exist — never dead links. */
+    privacyUrl: "",
+    termsUrl: "",
+    /** Optional developer credit, hidden until configured. */
+    developerCredit: "",
+  },
   hero: {
     /** Seconds per slide when autoplay is running. */
     autoplaySeconds: 10,

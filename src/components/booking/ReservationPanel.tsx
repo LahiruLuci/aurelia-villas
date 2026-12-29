@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/site";
 import { villas } from "@/data/villas";
 import {
   buildInquiryMessage,
+  staySummary,
   todayInColombo,
   validateInquiry,
   whatsappInquiryUrl,
@@ -14,38 +15,35 @@ import type { ReservationErrors, ReservationInquiry } from "@/types/booking";
 import { PremiumButton } from "@/components/ui/PremiumButton";
 import { cx } from "@/lib/utils";
 
-const empty: ReservationInquiry = {
-  checkIn: "",
-  checkOut: "",
-  adults: 2,
-  children: 0,
-  villaId: "",
-  message: "",
-};
-
+/**
+ * Reservation enquiry panel. Fully controlled: the inquiry state lives in
+ * AureliaExperience and is shared with the final reservation bar and the
+ * villa collection, so selections never diverge between surfaces.
+ */
 export function ReservationPanel({
   open,
-  initialVillaId,
+  value: form,
+  onChange,
   onClose,
 }: {
   open: boolean;
-  initialVillaId: string;
+  value: ReservationInquiry;
+  onChange: (next: ReservationInquiry) => void;
   onClose: () => void;
 }) {
-  const [form, setForm] = useState<ReservationInquiry>(empty);
   const [errors, setErrors] = useState<ReservationErrors>({});
   const [preview, setPreview] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [prevOpen, setPrevOpen] = useState(false);
   if (open && !prevOpen) {
-    // Adjust state when the panel opens (React-recommended pattern).
     setPrevOpen(true);
-    setForm((f) => ({ ...f, villaId: initialVillaId || f.villaId }));
     setPreview(null);
     setCopied(false);
+    setErrors({});
   } else if (!open && prevOpen) {
     setPrevOpen(false);
   }
+  const summary = staySummary(form);
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -81,7 +79,7 @@ export function ReservationPanel({
     key: K,
     value: ReservationInquiry[K],
   ) => {
-    setForm((f) => ({ ...f, [key]: value }));
+    onChange({ ...form, [key]: value });
     setErrors((e) => ({ ...e, [key]: undefined }));
     setPreview(null);
   };
@@ -166,9 +164,17 @@ export function ReservationPanel({
               Reserve <span className="italic">a Stay</span>
             </h2>
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-ocean/70">
-              Share your dates and we will prepare an availability inquiry.
-              Nothing is booked or confirmed yet.
+              Send us your preferred dates and we will confirm availability
+              and rates with you. Nothing is booked or confirmed yet.
             </p>
+            {summary && (
+              <p className="mt-4 border-y border-ocean/10 py-3" aria-live="polite">
+                <span className="font-display text-xl font-light">{summary.range}</span>
+                <span className="mt-0.5 block text-[0.68rem] uppercase tracking-[0.16em] text-ocean/60">
+                  {summary.detail}
+                </span>
+              </p>
+            )}
           </div>
           <button
             ref={closeRef}
@@ -251,11 +257,12 @@ export function ReservationPanel({
               onChange={(e) => set("villaId", e.target.value)}
               className="field cursor-pointer"
             >
-              <option value="">No preference</option>
+              <option value="">Any Villa — recommend one for us</option>
               {villas.map((v) => (
-                <option key={v.id} value={v.id}>{v.name}</option>
+                <option key={v.id} value={v.id}>{v.name} · up to {v.guestCapacity} guests</option>
               ))}
             </select>
+            {errors.villaId && <p className={errCls} role="alert">{errors.villaId}</p>}
           </div>
 
           <div>

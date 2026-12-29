@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { NavAction } from "@/config/navigation";
-import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { FullscreenMenu } from "@/components/layout/FullscreenMenu";
 import { HeroSection } from "@/components/hero/HeroSection";
@@ -16,12 +15,25 @@ import { WellnessSection } from "@/components/wellness/WellnessSection";
 import { ExperiencesSection } from "@/components/experiences/ExperiencesSection";
 import { GallerySection } from "@/components/gallery/GallerySection";
 import { LocationSection } from "@/components/location/LocationSection";
+import { FinalReservationSection } from "@/components/reservation/FinalReservationSection";
+import { Footer } from "@/components/footer/Footer";
+import type { ReservationInquiry } from "@/types/booking";
 
 export function AureliaExperience() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [reservationOpen, setReservationOpen] = useState(false);
   const [villasOpen, setVillasOpen] = useState(false);
-  const [selectedVilla, setSelectedVilla] = useState("");
+  /* Single source of truth for every reservation surface (Phase 10):
+     final bar, reservation panel and villa collection preselection. */
+  const [inquiry, setInquiry] = useState<ReservationInquiry>({
+    checkIn: "",
+    checkOut: "",
+    adults: 2,
+    children: 0,
+    villaId: "",
+    message: "",
+  });
+  const [reservationBarOverlay, setReservationBarOverlay] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [collectionOverlay, setCollectionOverlay] = useState(false);
   const [diningOverlay, setDiningOverlay] = useState(false);
@@ -32,7 +44,7 @@ export function AureliaExperience() {
   const lastFocus = useRef<HTMLElement | null>(null);
 
   const anyOverlay =
-    menuOpen || reservationOpen || villasOpen || collectionOverlay || diningOverlay || wellnessOverlay || experiencesOverlay || galleryOverlay || locationOverlay;
+    menuOpen || reservationOpen || villasOpen || collectionOverlay || diningOverlay || wellnessOverlay || experiencesOverlay || galleryOverlay || locationOverlay || reservationBarOverlay;
 
   /* Scrolled navigation state */
   useEffect(() => {
@@ -58,7 +70,7 @@ export function AureliaExperience() {
   }, [anyOverlay]);
 
   const openReservation = useCallback((villaId = "") => {
-    setSelectedVilla(villaId);
+    if (villaId) setInquiry((current) => ({ ...current, villaId }));
     setMenuOpen(false);
     setVillasOpen(false);
     setReservationOpen(true);
@@ -106,6 +118,13 @@ export function AureliaExperience() {
         window.setTimeout(() => {
           document
             .getElementById("location")
+            ?.scrollIntoView({ behavior: "smooth" });
+        }, 420);
+      } else if (action === "contact") {
+        setMenuOpen(false);
+        window.setTimeout(() => {
+          document
+            .getElementById("contact")
             ?.scrollIntoView({ behavior: "smooth" });
         }, 420);
       } else if (action === "reserve") {
@@ -163,21 +182,18 @@ export function AureliaExperience() {
 
         {/* Phase 09 — THE JOURNEY TO AURELIA location & arrival. */}
         <LocationSection onOverlayChange={setLocationOverlay} />
+
+        {/* Phase 10 — final reservation invitation. */}
+        <FinalReservationSection
+          inquiry={inquiry}
+          onChange={setInquiry}
+          onCheckAvailability={() => openReservation()}
+          onOverlayChange={setReservationBarOverlay}
+        />
       </main>
 
-      <footer className="border-t border-ocean/10 bg-ivory px-[var(--page-pad)] py-10 text-ocean">
-        <div className="mx-auto flex max-w-[2560px] flex-wrap items-center justify-between gap-4">
-          <p className="font-display text-lg uppercase tracking-[0.35em]">
-            {siteConfig.name}
-            <span className="ml-3 align-middle text-[0.55rem] tracking-[0.3em] text-ocean/60">
-              {siteConfig.subtitle}
-            </span>
-          </p>
-          <p className="text-xs leading-relaxed text-ocean/60">
-            {siteConfig.demoNote}
-          </p>
-        </div>
-      </footer>
+      {/* Phase 10 — signature luxury footer (id="contact"). */}
+      <Footer onReserve={() => openReservation()} />
 
       <VillaPreviewPanel
         open={villasOpen}
@@ -186,7 +202,8 @@ export function AureliaExperience() {
       />
       <ReservationPanel
         open={reservationOpen}
-        initialVillaId={selectedVilla}
+        value={inquiry}
+        onChange={setInquiry}
         onClose={() => setReservationOpen(false)}
       />
     </>

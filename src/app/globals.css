@@ -277,3 +277,33 @@ body {
   .loc-map-sub { font-size: 19px; }
   .loc-ocean-label { font-size: 21px; }
 }
+
+/* Phase 10 — oversized footer signature with champagne pointer light. */
+.footer-wordmark {
+  --mx: 50%;
+  --my: 50%;
+  --glow: 0;
+  font-size: clamp(2rem, 9.2vw, 10.5rem);
+  letter-spacing: 0.1em;
+  text-indent: 0.1em;
+  white-space: nowrap;
+  color: #2a4a42;
+}
+.footer-wordmark-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: transparent;
+  background-image: radial-gradient(
+    circle 340px at var(--mx) var(--my),
+    rgba(217, 196, 163, 0.9),
+    rgba(217, 196, 163, 0) 70%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: var(--glow);
+  transition: opacity 0.6s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-wordmark-glow { display: none; }
+}

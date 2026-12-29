@@ -8,5 +8,5 @@ export interface ReservationInquiry {
 }
 
 export type ReservationErrors = Partial<
-  Record<"checkIn" | "checkOut" | "adults" | "children", string>
+  Record<"checkIn" | "checkOut" | "adults" | "children" | "villaId", string>
 >;
