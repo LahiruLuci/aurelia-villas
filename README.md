@@ -51,7 +51,7 @@ breathing moment, and a "How would you like to feel?" ritual selector
 (four configurable rituals, details drawer, wellness enquiry with
 preview and copy). Content lives in `src/data/wellness.ts`.
 
-**Phase 7 (this release):** BEYOND AURELIA — DISCOVER SRI LANKA, an
+**Phase 7:** BEYOND AURELIA — DISCOVER SRI LANKA, an
 ivory editorial section ("Beyond the villa. Into the island.") with a
 pinned horizontal journey through six configurable Sri Lanka
 destinations on desktop (progress route line, arrows, skip, internal
@@ -59,7 +59,14 @@ parallax, Explore cursor), a native swipe gallery on touch/small
 screens, immersive destination details, and an island-journey enquiry
 with multi-select experiences, preview and copy. Content lives in
 `src/data/experiences.ts`; photography is from the Pexels CDN (see
-`ASSETS.md` for sources and authenticity notes). Remaining homepage
+`ASSETS.md` for sources and authenticity notes).
+
+**Phase 8 (this release):** THE AURELIA GALLERY — a midnight-evergreen
+floating photography exhibition ("A collection of moments.") with
+multi-layer scroll/pointer parallax, a View cursor, shared-element
+expansion into a full-screen viewer (24 photographs, five categories,
+filmstrip, keyboard/swipe, zoom), and a dedicated mobile magazine
+composition. Content lives in `src/data/gallery.ts`. Remaining homepage
 sections come later.
 
 ## Stack
@@ -101,6 +108,7 @@ Brand content is separated from components. Edit these files only:
 | Hero slides: headlines, copy, CTA, photographs, overlay strength | `src/data/heroSlides.ts` |
 | Guest testimonials (replace samples with verified reviews) | `src/data/testimonials.ts` |
 | Villa collection: names, categories, copy, capacities, amenities, cover + gallery photographs (single source of truth for showcase, preview panel and reservation) | `src/data/villas.ts` |
+| Gallery photographs, captions, categories, featured placement | `src/data/gallery.ts` |
 | Discovery section copy, property photograph, hotspot titles/descriptions/coordinates | `src/data/propertyDiscovery.ts` (recalibrate hotspot % coordinates against any new photograph, desktop and mobile crops separately) |
 | Colours and typography scale | `src/app/globals.css` (`:root` variables) |
 | Fonts | `src/app/layout.tsx` |

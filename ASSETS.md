@@ -123,3 +123,14 @@ low-country tea. The sunset photograph is Unawatuna on the southern
 coast, captioned generically as Southern Coast. No distances, travel
 times, prices or wildlife-sighting guarantees are claimed anywhere in
 the section.
+
+## Phase 08 — The Aurelia Gallery
+
+The 24-photograph collection in `src/data/gallery.ts` deliberately reuses
+the exceptional frames already documented above (Unsplash License and
+Pexels License) so the exhibition reads as one property and one island:
+7 featured frames form the desktop floating composition and mobile
+magazine layout; the full collection is browsable in the viewer across
+The Villas (5), By the Water (5), The Table (5), Stillness (4) and
+Island Life (5). No new sources were introduced. Captions are editorial
+and generic; replace with the property's own photography before launch.

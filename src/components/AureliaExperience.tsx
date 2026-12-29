@@ -14,6 +14,7 @@ import { DayExperience } from "@/components/day-experience/DayExperience";
 import { DiningSection } from "@/components/dining/DiningSection";
 import { WellnessSection } from "@/components/wellness/WellnessSection";
 import { ExperiencesSection } from "@/components/experiences/ExperiencesSection";
+import { GallerySection } from "@/components/gallery/GallerySection";
 
 export function AureliaExperience() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,10 +26,11 @@ export function AureliaExperience() {
   const [diningOverlay, setDiningOverlay] = useState(false);
   const [wellnessOverlay, setWellnessOverlay] = useState(false);
   const [experiencesOverlay, setExperiencesOverlay] = useState(false);
+  const [galleryOverlay, setGalleryOverlay] = useState(false);
   const lastFocus = useRef<HTMLElement | null>(null);
 
   const anyOverlay =
-    menuOpen || reservationOpen || villasOpen || collectionOverlay || diningOverlay || wellnessOverlay || experiencesOverlay;
+    menuOpen || reservationOpen || villasOpen || collectionOverlay || diningOverlay || wellnessOverlay || experiencesOverlay || galleryOverlay;
 
   /* Scrolled navigation state */
   useEffect(() => {
@@ -90,6 +92,13 @@ export function AureliaExperience() {
             .getElementById("experiences")
             ?.scrollIntoView({ behavior: "smooth" });
         }, 420);
+      } else if (action === "gallery") {
+        setMenuOpen(false);
+        window.setTimeout(() => {
+          document
+            .getElementById("gallery")
+            ?.scrollIntoView({ behavior: "smooth" });
+        }, 420);
       } else if (action === "reserve") {
         openReservation();
       }
@@ -139,6 +148,9 @@ export function AureliaExperience() {
 
         {/* Phase 07 — BEYOND AURELIA Sri Lanka experiences. */}
         <ExperiencesSection onOverlayChange={setExperiencesOverlay} />
+
+        {/* Phase 08 — THE AURELIA GALLERY floating exhibition. */}
+        <GallerySection onOverlayChange={setGalleryOverlay} />
       </main>
 
       <footer className="border-t border-ocean/10 bg-ivory px-[var(--page-pad)] py-10 text-ocean">
