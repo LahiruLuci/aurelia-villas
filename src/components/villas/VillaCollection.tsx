@@ -194,7 +194,7 @@ export function VillaCollection({
         defaults: { ease: EASE.expo },
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 78%",
+          start: "top 93%",
           once: true,
         },
       });
@@ -205,17 +205,17 @@ export function VillaCollection({
           { yPercent: 115, duration: 1, stagger: 0.12 },
           0.18,
         )
-        .from("[data-collection='copy']", { autoAlpha: 0, y: 24, duration: 0.9 }, 0.45)
-        .from("[data-collection='selector']", { autoAlpha: 0, y: 20, duration: 0.9 }, 0.58)
+        .from("[data-collection='copy']", { autoAlpha: 0, y: 24, duration: 0.65 }, 0.2)
+        .from("[data-collection='selector']", { autoAlpha: 0, y: 20, duration: 0.65 }, 0.26)
         .from(
           "[data-collection='photo']",
-          { clipPath: "inset(12% 6% 12% 6%)", autoAlpha: 0.4, duration: 1.3, ease: EASE.inOut },
-          0.62,
+          { clipPath: "inset(12% 6% 12% 6%)", autoAlpha: 0.72, duration: 0.85, ease: EASE.inOut },
+          0.15,
         )
         .from(
           "[data-villa-info]",
-          { autoAlpha: 0, y: 28, duration: 0.85, stagger: 0.08 },
-          0.85,
+          { autoAlpha: 0, y: 14, duration: 0.65, stagger: 0.045 },
+          0.25,
         );
 
       gsap.fromTo(

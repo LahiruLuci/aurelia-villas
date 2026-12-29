@@ -27,7 +27,7 @@ export function HeroSection({
   const [tabHidden, setTabHidden] = useState(false);
   const [inView, setInView] = useState(true);
   const reduced = useReducedMotion();
-  const touchX = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const firstRender = useRef(true);
 
   const total = heroSlides.length;
@@ -111,26 +111,26 @@ export function HeroSection({
       tl.fromTo(
         lines,
         { yPercent: 115 },
-        { yPercent: 0, duration: 1.25, stagger: 0.14, ease: EASE.expo },
-        first ? 0.35 : 0.1,
+        { yPercent: 0, duration: 0.85, stagger: 0.09, ease: EASE.expo },
+        first ? 0.15 : 0.05,
       )
         .fromTo(
           fades,
           { y: 26, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.9, stagger: 0.12 },
-          first ? 0.8 : 0.45,
+          first ? 0.35 : 0.2,
         )
         .fromTo(
           testimonial,
           { y: 18, opacity: 0 },
           { y: 0, opacity: 1, duration: 1 },
-          first ? 1.05 : 0.6,
+          first ? 0.4 : 0.22,
         )
         .fromTo(
           author,
           { y: 10, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.8 },
-          first ? 1.25 : 0.8,
+          first ? 0.52 : 0.32,
         );
     },
     { scope: rootRef, dependencies: [index, reduced] },
@@ -191,15 +191,18 @@ export function HeroSection({
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       onTouchStart={(e) => {
-        touchX.current = e.touches[0]?.clientX ?? null;
+        const finger = e.touches[0];
+        touchStart.current = e.touches.length === 1 ? { x: finger.clientX, y: finger.clientY } : null;
       }}
       onTouchEnd={(e) => {
-        const start = touchX.current;
-        const end = e.changedTouches[0]?.clientX;
-        touchX.current = null;
-        if (start == null || end == null) return;
-        if (start - end > 48) goNext();
-        else if (end - start > 48) goPrev();
+        const start = touchStart.current;
+        const end = e.changedTouches[0];
+        touchStart.current = null;
+        if (!start || !end || e.touches.length) return;
+        const dx = start.x - end.clientX;
+        if (Math.abs(dx) <= Math.max(48, Math.abs(start.y - end.clientY) * 1.4)) return;
+        if (dx > 0) goNext();
+        else goPrev();
       }}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") goNext();

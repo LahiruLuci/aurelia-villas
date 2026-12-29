@@ -188,7 +188,7 @@ export function ReservationPanel({
         </div>
 
         <form onSubmit={submit} noValidate className="space-y-6 px-6 pb-9 pt-4 sm:px-9">
-          <div className="grid grid-cols-2 gap-5">
+          <div className="grid grid-cols-2 gap-3 [&>*]:min-w-0 sm:gap-5">
             <div>
               <label htmlFor="check-in" className={labelCls}>Check-in</label>
               <input

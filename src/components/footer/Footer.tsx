@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Mail, MessageCircle, Phone } from "lucide-react";
+import { hasContact } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { BrandMark } from "@/components/ui/BrandLogo";
 import { gsap, registerGsap, useGSAP } from "@/lib/animations";
@@ -126,10 +127,10 @@ export function Footer({ onReserve }: { onReserve: () => void }) {
   const hasConnect = Boolean(email || phoneDisplay || whatsappNumber || instagram || facebook);
 
   const planLinks: { label: string; action: () => void }[] = [
-    { label: "Reserve a Stay", action: onReserve },
+    { label: hasContact ? "Reserve a Stay" : "Plan a Stay · Demo", action: onReserve },
     { label: "Getting Here", action: () => scrollToId("location") },
     { label: "Private Transfers", action: () => scrollToId("location") },
-    { label: "Contact Us", action: () => scrollToId("contact") },
+    ...(hasContact ? [{ label: "Contact Us", action: () => document.getElementById("connect")?.focus() }] : []),
   ];
 
   return (
@@ -196,7 +197,7 @@ export function Footer({ onReserve }: { onReserve: () => void }) {
 
           {hasConnect && (
             <div data-footer-col>
-              <h3 className={headingCls}>Connect</h3>
+              <h3 id="connect" tabIndex={-1} className={headingCls}>Connect</h3>
               <ul className="mt-4">
                 {email && (
                   <li>
