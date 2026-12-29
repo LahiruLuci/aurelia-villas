@@ -12,6 +12,7 @@ import { DiscoverySection } from "@/components/discovery/DiscoverySection";
 import { VillaCollection } from "@/components/villas/VillaCollection";
 import { DayExperience } from "@/components/day-experience/DayExperience";
 import { DiningSection } from "@/components/dining/DiningSection";
+import { WellnessSection } from "@/components/wellness/WellnessSection";
 
 export function AureliaExperience() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -21,10 +22,11 @@ export function AureliaExperience() {
   const [scrolled, setScrolled] = useState(false);
   const [collectionOverlay, setCollectionOverlay] = useState(false);
   const [diningOverlay, setDiningOverlay] = useState(false);
+  const [wellnessOverlay, setWellnessOverlay] = useState(false);
   const lastFocus = useRef<HTMLElement | null>(null);
 
   const anyOverlay =
-    menuOpen || reservationOpen || villasOpen || collectionOverlay || diningOverlay;
+    menuOpen || reservationOpen || villasOpen || collectionOverlay || diningOverlay || wellnessOverlay;
 
   /* Scrolled navigation state */
   useEffect(() => {
@@ -72,6 +74,13 @@ export function AureliaExperience() {
             .getElementById("dining")
             ?.scrollIntoView({ behavior: "smooth" });
         }, 420);
+      } else if (action === "wellness") {
+        setMenuOpen(false);
+        window.setTimeout(() => {
+          document
+            .getElementById("wellness")
+            ?.scrollIntoView({ behavior: "smooth" });
+        }, 420);
       } else if (action === "reserve") {
         openReservation();
       }
@@ -115,6 +124,9 @@ export function AureliaExperience() {
 
         {/* Phase 05 — THE ART OF DINING editorial section. */}
         <DiningSection onOverlayChange={setDiningOverlay} />
+
+        {/* Phase 06 — THE WELLNESS SANCTUARY. */}
+        <WellnessSection onOverlayChange={setWellnessOverlay} />
       </main>
 
       <footer className="border-t border-ocean/10 bg-ivory px-[var(--page-pad)] py-10 text-ocean">

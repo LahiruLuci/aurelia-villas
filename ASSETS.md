@@ -74,3 +74,24 @@ with a clear licence was found. The Morning Table image is a breakfast
 table rather than a poolside setting, and Dinner Under the Stars is an
 oceanfront terrace at dusk rather than a private table for two on the
 beach. Replace with the property's own food photography before launch.
+
+
+## Phase 06 — Wellness Sanctuary (remote Unsplash CDN)
+
+Licence: Unsplash License (free commercial use, no attribution required).
+Photographer names were not verified, so none are claimed. Replace with
+real property photography before commercial launch.
+
+- Arch sanctuary: `photo-1596178065887-1198b6148b2b` (tropical gardens,
+  still pool, coconut palms, ocean beyond; portrait crop, slight
+  desaturation grade). Compromise: resort garden/pool rather than an
+  open-air spa pavilion treatment bed.
+- Detail: `photo-1608571423902-eed4a5ad8108` (amber botanical oil bottle,
+  palm-leaf shadows).
+- The Island Ritual: `photo-1544161515-4ab6ce6db874` (warm oil massage).
+- Botanical Renewal: `photo-1596040033229-a9821ebd058d` (spices/herbs
+  flat-lay; ingredients rather than a treatment scene).
+- Ocean Serenity: `photo-1560750588-73207b1ef5b8` (garden plunge-pool
+  pavilion; compromise — no ocean in frame).
+- Morning Stillness: `photo-1544367567-0f2fcb009e0b` (yoga silhouette
+  beside the ocean at sunrise).

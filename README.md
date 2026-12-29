@@ -37,13 +37,20 @@ base64 text in `assets/day-experience/` and restored into
 later uploaded to GitHub directly, delete the `.b64` files, the script
 and the pre-hooks.
 
-**Phase 5 (this release):** THE ART OF DINING — deep-evergreen editorial
+**Phase 5:** THE ART OF DINING — deep-evergreen editorial
 section ("Flavours of the island. Moments to savour.") with asymmetric
 photography, an interactive three-chapter dining accordion with
 synchronised photograph transitions, a parchment sample-menu booklet
 (five categories, no prices) and a private dining enquiry with preview
-and copy. Content lives in `src/data/dining.ts`. Remaining homepage
-sections come later.
+and copy. Content lives in `src/data/dining.ts`.
+
+**Phase 6 (this release):** THE WELLNESS SANCTUARY — natural-linen
+editorial section ("The luxury of slowing down.") with an arch-shaped
+photograph reveal, original botanical line art, an optional 30-second
+breathing moment, and a "How would you like to feel?" ritual selector
+(four configurable rituals, details drawer, wellness enquiry with
+preview and copy). Content lives in `src/data/wellness.ts`. Remaining
+homepage sections come later.
 
 ## Stack
 
