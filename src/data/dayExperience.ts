@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 /**
  * Phase 04 — A DAY AT AURELIA.
  * Five matched lighting states of the same villa (supplied photographs,
@@ -103,9 +104,9 @@ export const dayChapters: DayChapter[] = [
 ];
 
 export const dayIntro = {
-  label: "THE RHYTHM OF AURELIA",
+  label: `THE RHYTHM OF ${siteConfig.name}`,
   heading: "A day",
-  headingItalic: "at Aurelia.",
+  headingItalic: `at ${siteConfig.brand}.`,
   description:
     "From the first light over the ocean to the last glow of the evening, discover how a day unfolds on the southern coast of Sri Lanka.",
   hint: "Scroll to experience the day",

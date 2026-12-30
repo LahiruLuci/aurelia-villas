@@ -6,7 +6,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { FullscreenMenu } from "@/components/layout/FullscreenMenu";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { ReservationPanel } from "@/components/booking/ReservationPanel";
-import { hasContact } from "@/config/navigation";
+import { siteConfig, sections } from "@/config/site";
+import { explore } from "@/config/navigation";
 import { DiscoverySection } from "@/components/discovery/DiscoverySection";
 import { VillaCollection } from "@/components/villas/VillaCollection";
 import { DayExperience } from "@/components/day-experience/DayExperience";
@@ -97,7 +98,7 @@ export function AureliaExperience() {
 
   const onNavAction = useCallback((action: NavAction) => {
     if (action === "soon") return;
-    if (action === "reserve" || (action === "contact" && !hasContact)) {
+    if (action === "reserve") {
       openReservation();
       return;
     }
@@ -122,58 +123,78 @@ export function AureliaExperience() {
       />
 
       <main id="main-content" tabIndex={-1}>
-        <h1 className="sr-only">Aurelia Private Ocean Villas on Sri Lanka’s Southern Coast</h1>
+        <h1 className="sr-only">{siteConfig.heading}</h1>
         <HeroSection
           overlaysOpen={anyOverlay}
-          onExplore={() => onNavAction("villas")}
+          onExplore={() => onNavAction(explore.action)}
         />
 
         {/* Phase 02 — THE AURELIA EXPERIENCE discovery section.
             Keeps the #discover anchor for the hero scroll indicator. */}
-        <DiscoverySection onExploreVillas={() => onNavAction("villas")} />
+        {sections.discovery && (
+          <DiscoverySection onExploreVillas={() => onNavAction(explore.action)} />
+        )}
 
         {/* Phase 03 — THE VILLA COLLECTION interactive showcase. */}
-        <VillaCollection
-          onReserve={(id) => openReservation(id)}
-          onOverlayChange={setCollectionOverlay}
-        />
+        {sections.villas && (
+          <VillaCollection
+            onReserve={(id) => openReservation(id)}
+            onOverlayChange={setCollectionOverlay}
+          />
+        )}
 
         {/* Phase 04 — A DAY AT AURELIA scroll-controlled day-to-night. */}
-        <DayExperience />
+        {sections.day && (
+          <DayExperience />
+        )}
 
         {/* Phase 05 — THE ART OF DINING editorial section. */}
-        <DiningSection onOverlayChange={setDiningOverlay} />
+        {sections.dining && (
+          <DiningSection onOverlayChange={setDiningOverlay} />
+        )}
 
         {/* Phase 06 — THE WELLNESS SANCTUARY. */}
-        <WellnessSection onOverlayChange={setWellnessOverlay} />
+        {sections.wellness && (
+          <WellnessSection onOverlayChange={setWellnessOverlay} />
+        )}
 
         {/* Phase 07 — BEYOND AURELIA Sri Lanka experiences. */}
-        <ExperiencesSection onOverlayChange={setExperiencesOverlay} />
+        {sections.experiences && (
+          <ExperiencesSection onOverlayChange={setExperiencesOverlay} />
+        )}
 
         {/* Phase 08 — THE AURELIA GALLERY floating exhibition. */}
-        <GallerySection onOverlayChange={setGalleryOverlay} />
+        {sections.gallery && (
+          <GallerySection onOverlayChange={setGalleryOverlay} />
+        )}
 
         {/* Phase 09 — THE JOURNEY TO AURELIA location & arrival. */}
-        <LocationSection onOverlayChange={setLocationOverlay} />
+        {sections.location && (
+          <LocationSection onOverlayChange={setLocationOverlay} />
+        )}
 
         {/* Phase 10 — final reservation invitation. */}
-        <FinalReservationSection
-          inquiry={inquiry}
-          onChange={setInquiry}
-          onCheckAvailability={() => openReservation()}
-          onOverlayChange={setReservationBarOverlay}
-        />
+        {sections.booking && (
+          <FinalReservationSection
+            inquiry={inquiry}
+            onChange={setInquiry}
+            onCheckAvailability={() => openReservation()}
+            onOverlayChange={setReservationBarOverlay}
+          />
+        )}
       </main>
 
       {/* Phase 10 — signature luxury footer (id="contact"). */}
       <Footer onReserve={() => openReservation()} />
 
-      <ReservationPanel
-        open={reservationOpen}
-        value={inquiry}
-        onChange={setInquiry}
-        onClose={closeReservation}
-      />
+      {sections.booking && (
+        <ReservationPanel
+          open={reservationOpen}
+          value={inquiry}
+          onChange={setInquiry}
+          onClose={closeReservation}
+        />
+      )}
     </>
   );
 }

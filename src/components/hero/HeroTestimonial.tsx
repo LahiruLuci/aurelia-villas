@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/config/site";
 
 import { testimonialLabel, testimonialSampleNote } from "@/data/testimonials";
 import type { Testimonial } from "@/types/hero";
@@ -35,8 +36,12 @@ export function HeroTestimonial({
           </p>
           <p className="mt-0.5 text-[0.8rem] tracking-wide text-ivory/75">
             {testimonial.country}
-            <span className="mx-2 text-gold/80" aria-hidden>·</span>
-            <span className="italic">{testimonialSampleNote}</span>
+            {siteConfig.isDemo && (
+              <span className="mx-2 text-gold/80" aria-hidden>·</span>
+            )}
+            {siteConfig.isDemo && (
+              <span className="italic">{testimonialSampleNote}</span>
+            )}
           </p>
         </div>
       </div>

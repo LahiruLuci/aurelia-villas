@@ -5,15 +5,15 @@ import { heroSlides } from "@/data/heroSlides";
 // When launching a real property, replace the demo copy, set SITE_URL to
 // the HTTPS origin, then turn off isDemo. Previews remain noindex.
 const demo = siteConfig.isDemo;
-const origin = demo ? "https://aurelia-villas-nine.vercel.app" : process.env.SITE_URL;
+const origin = demo ? siteConfig.demoUrl : process.env.SITE_URL;
 const url = origin ? new URL("/", origin) : undefined;
 const index = !demo && url?.protocol === "https:" && process.env.VERCEL_ENV === "production";
-const title = demo ? "Aurelia Private Ocean Villas | Sri Lanka Villa Demo" : siteConfig.title;
+const title = demo ? siteConfig.demoTitle : siteConfig.title;
 const description = demo
-  ? "Explore a fictional villa retreat on Sri Lanka’s southern coast. Browse oceanfront villas, follow a day from dawn to dusk and preview a stay enquiry."
+  ? siteConfig.demoDescription
   : siteConfig.description;
 const photo = heroSlides[0].image;
-const images = [{ url: photo.src, alt: photo.alt }];
+const images = [{ url: url ? new URL(photo.src, url).href : photo.src, alt: photo.alt }];
 
 export const homeMetadata: Metadata = {
   title,

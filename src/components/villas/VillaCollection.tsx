@@ -1,4 +1,5 @@
 "use client";
+import { sections } from "@/config/site";
 
 import {
   useCallback,
@@ -458,38 +459,40 @@ export function VillaCollection({
           </button>
 
           {/* Up next preview — signature detail, large screens only */}
-          <button
-            type="button"
-            onClick={() => select(active + 1)}
-            aria-label={`Up next: ${nextVilla.name}. Show this villa`}
-            className="group/next absolute bottom-6 right-6 z-10 hidden cursor-pointer items-end gap-4 bg-ivory/92 p-3 pr-5 text-left shadow-[0_18px_45px_rgba(11,33,31,0.22)] backdrop-blur-sm transition-colors min-[1280px]:flex"
-          >
-            <span className="relative block aspect-[3/4] w-[4.75rem] overflow-hidden">
-              <Image
-                loader={unsplashLoader}
-                src={nextVilla.mobileCoverImage}
-                alt=""
-                fill
-                sizes="5rem"
-                loading="lazy"
-                className="object-cover transition-transform duration-700 ease-out group-hover/next:scale-[1.08]"
-                style={{ objectPosition: nextVilla.mobileImagePosition }}
-              />
-            </span>
-            <span>
-              <span className="label-caps block !text-[0.58rem] text-gold-deep">
-                Up Next
-              </span>
-              <span className="mt-1.5 flex items-center gap-2 font-display text-[1.35rem] font-light leading-none text-ocean transition-colors group-hover/next:text-moss">
-                {nextVilla.name}
-                <ArrowUpRight
-                  className="h-4 w-4 transition-transform duration-500 group-hover/next:-translate-y-0.5 group-hover/next:translate-x-0.5"
-                  strokeWidth={1.25}
-                  aria-hidden
+          {total > 1 && (
+            <button
+              type="button"
+              onClick={() => select(active + 1)}
+              aria-label={`Up next: ${nextVilla.name}. Show this villa`}
+              className="group/next absolute bottom-6 right-6 z-10 hidden cursor-pointer items-end gap-4 bg-ivory/92 p-3 pr-5 text-left shadow-[0_18px_45px_rgba(11,33,31,0.22)] backdrop-blur-sm transition-colors min-[1280px]:flex"
+            >
+              <span className="relative block aspect-[3/4] w-[4.75rem] overflow-hidden">
+                <Image
+                  loader={unsplashLoader}
+                  src={nextVilla.mobileCoverImage}
+                  alt=""
+                  fill
+                  sizes="5rem"
+                  loading="lazy"
+                  className="object-cover transition-transform duration-700 ease-out group-hover/next:scale-[1.08]"
+                  style={{ objectPosition: nextVilla.mobileImagePosition }}
                 />
               </span>
-            </span>
-          </button>
+              <span>
+                <span className="label-caps block !text-[0.58rem] text-gold-deep">
+                  Up Next
+                </span>
+                <span className="mt-1.5 flex items-center gap-2 font-display text-[1.35rem] font-light leading-none text-ocean transition-colors group-hover/next:text-moss">
+                  {nextVilla.name}
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-500 group-hover/next:-translate-y-0.5 group-hover/next:translate-x-0.5"
+                    strokeWidth={1.25}
+                    aria-hidden
+                  />
+                </span>
+              </span>
+            </button>
+          )}
         </div>
 
         {/* Information */}
@@ -546,15 +549,22 @@ export function VillaCollection({
             ))}
           </ul>
 
+          {villa.price != null && villa.currency && (
+            <p className="mt-6 text-sm text-ocean">
+              From {villa.currency} {villa.price.toLocaleString("en-US")} per night
+            </p>
+          )}
           <div data-villa-info className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
-            <PremiumButton
-              type="button"
-              variant="solid"
-              onClick={() => reserve(villa.reservationValue)}
-              className="min-h-[3.25rem] w-full sm:w-auto sm:min-w-[15rem]"
-            >
-              Check Availability
-            </PremiumButton>
+            {sections.booking && (
+              <PremiumButton
+                type="button"
+                variant="solid"
+                onClick={() => reserve(villa.reservationValue)}
+                className="min-h-[3.25rem] w-full sm:w-auto sm:min-w-[15rem]"
+              >
+                Check Availability
+              </PremiumButton>
+            )}
             <button
               type="button"
               onClick={() => setDetailsOpen(true)}
@@ -565,27 +575,29 @@ export function VillaCollection({
             </button>
           </div>
 
-          <div data-villa-info className="mt-10 flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => select(active - 1)}
-              aria-label="Previous villa"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ocean/30 text-ocean transition-colors duration-500 hover:bg-ocean hover:text-ivory"
-            >
-              <ArrowLeft className="h-4 w-4" strokeWidth={1.25} aria-hidden />
-            </button>
-            <button
-              type="button"
-              onClick={() => select(active + 1)}
-              aria-label="Next villa"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ocean/30 text-ocean transition-colors duration-500 hover:bg-ocean hover:text-ivory"
-            >
-              <ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden />
-            </button>
-            <span className="ml-3 text-xs uppercase tracking-[0.18em] text-ocean/75 md:hidden">
-              Swipe to explore
-            </span>
-          </div>
+          {total > 1 && (
+            <div data-villa-info className="mt-10 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => select(active - 1)}
+                aria-label="Previous villa"
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ocean/30 text-ocean transition-colors duration-500 hover:bg-ocean hover:text-ivory"
+              >
+                <ArrowLeft className="h-4 w-4" strokeWidth={1.25} aria-hidden />
+              </button>
+              <button
+                type="button"
+                onClick={() => select(active + 1)}
+                aria-label="Next villa"
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-ocean/30 text-ocean transition-colors duration-500 hover:bg-ocean hover:text-ivory"
+              >
+                <ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden />
+              </button>
+              <span className="ml-3 text-xs uppercase tracking-[0.18em] text-ocean/75 md:hidden">
+                Swipe to explore
+              </span>
+            </div>
+          )}
         </div>
       </div>
 

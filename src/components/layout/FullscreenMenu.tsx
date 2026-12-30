@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { OverlayImage } from "@/components/ui/OverlayImage";
 import { ArrowUpRight } from "lucide-react";
 import { navigation, type NavAction } from "@/config/navigation";
-import { siteConfig } from "@/config/site";
+import { siteConfig, sections } from "@/config/site";
 import { menuImage } from "@/data/heroSlides";
 import { cx } from "@/lib/utils";
 import { unsplashLoader } from "@/lib/imageLoader";
@@ -121,16 +121,20 @@ export function FullscreenMenu({
               open ? "opacity-100" : "opacity-0",
             )}
           >
-            <button
-              type="button"
-              onClick={() => onAction("reserve")}
-              className="link-line label-caps min-h-11 cursor-pointer text-ivory"
-            >
-              Reserve a Stay
-            </button>
-            <span className="text-xs tracking-wide text-ivory/60">
-              {siteConfig.demoNote}
-            </span>
+            {sections.booking && (
+              <button
+                type="button"
+                onClick={() => onAction("reserve")}
+                className="link-line label-caps min-h-11 cursor-pointer text-ivory"
+              >
+                Reserve a Stay
+              </button>
+            )}
+            {siteConfig.isDemo && (
+              <span className="text-xs tracking-wide text-ivory/60">
+                {siteConfig.demoNote}
+              </span>
+            )}
           </div>
         </nav>
 

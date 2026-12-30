@@ -373,9 +373,10 @@ export function DiningEnquiry({
               </div>
               {!whatsappNumber && (
                 <p className="mt-4 text-xs leading-relaxed text-ocean/55">
-                  Online sending is not connected for this demonstration yet —
-                  copy your enquiry and share it with the property directly.
-                </p>
+                  {siteConfig.isDemo
+                    ? "Online sending is not connected for this demonstration yet — copy your enquiry and share it with the property directly."
+                    : "Nothing was sent. Copy the enquiry and share it with the property directly."}
+                  </p>
               )}
             </div>
           )}

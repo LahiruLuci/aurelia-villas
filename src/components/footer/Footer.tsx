@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Mail, MessageCircle, Phone } from "lucide-react";
 import { hasContact } from "@/config/navigation";
-import { siteConfig } from "@/config/site";
+import { siteConfig, sections } from "@/config/site";
 import { BrandMark } from "@/components/ui/BrandLogo";
 import { gsap, registerGsap, useGSAP } from "@/lib/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -27,13 +27,13 @@ function FacebookIcon({ className }: { className?: string }) {
   );
 }
 
-const discoverLinks = [
+const discoverLinks = ([
   { label: "Our Villas", target: "villas" },
   { label: "Dining", target: "dining" },
   { label: "Wellness", target: "wellness" },
   { label: "Experiences", target: "experiences" },
   { label: "Gallery", target: "gallery" },
-];
+] as const).filter(({ target }) => sections[target]);
 
 /**
  * Phase 10 — signature luxury footer. Only configured contact/social
@@ -129,9 +129,11 @@ export function Footer({ onReserve }: { onReserve: () => void }) {
   const hasConnect = Boolean(email || phoneDisplay || whatsappNumber || instagram || facebook);
 
   const planLinks: { label: string; action: () => void }[] = [
-    { label: hasContact ? "Reserve a Stay" : "Plan a Stay · Demo", action: onReserve },
-    { label: "Getting Here", action: () => scrollToId("location") },
-    { label: "Private Transfers", action: () => scrollToId("location") },
+    ...(sections.booking ? [{ label: siteConfig.isDemo && !hasContact ? "Plan a Stay · Demo" : "Reserve a Stay", action: onReserve }] : []),
+    ...(sections.location ? [
+      { label: "Getting Here", action: () => scrollToId("location") },
+      { label: "Private Transfers", action: () => scrollToId("location") },
+    ] : []),
     ...(hasContact ? [{ label: "Contact Us", action: () => document.getElementById("connect")?.focus() }] : []),
   ];
 
@@ -171,31 +173,35 @@ export function Footer({ onReserve }: { onReserve: () => void }) {
             </p>
           </div>
 
-          <nav data-footer-col aria-label="Discover">
-            <h3 className={headingCls}>Discover</h3>
-            <ul className="mt-4">
-              {discoverLinks.map((link) => (
-                <li key={link.target}>
-                  <button type="button" onClick={() => scrollToId(link.target)} className={cx(linkCls, "link-line cursor-pointer")}>
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {discoverLinks.length > 0 && (
+            <nav data-footer-col aria-label="Discover">
+              <h3 className={headingCls}>Discover</h3>
+              <ul className="mt-4">
+                {discoverLinks.map((link) => (
+                  <li key={link.target}>
+                    <button type="button" onClick={() => scrollToId(link.target)} className={cx(linkCls, "link-line cursor-pointer")}>
+                      {link.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
-          <nav data-footer-col aria-label="Plan your stay">
-            <h3 className={headingCls}>Plan Your Stay</h3>
-            <ul className="mt-4">
-              {planLinks.map((link) => (
-                <li key={link.label}>
-                  <button type="button" onClick={link.action} className={cx(linkCls, "link-line cursor-pointer")}>
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {planLinks.length > 0 && (
+            <nav data-footer-col aria-label="Plan your stay">
+              <h3 className={headingCls}>Plan Your Stay</h3>
+              <ul className="mt-4">
+                {planLinks.map((link) => (
+                  <li key={link.label}>
+                    <button type="button" onClick={link.action} className={cx(linkCls, "link-line cursor-pointer")}>
+                      {link.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
           {hasConnect && (
             <div data-footer-col>
@@ -232,7 +238,7 @@ export function Footer({ onReserve }: { onReserve: () => void }) {
                 )}
                 {instagram && (
                   <li>
-                    <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Aurelia on Instagram" className={linkCls}>
+                    <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label={`${siteConfig.brand} on Instagram`} className={linkCls}>
                       <InstagramIcon className="h-[1.1rem] w-[1.1rem] text-gold" aria-hidden />
                       Instagram
                     </a>
@@ -240,7 +246,7 @@ export function Footer({ onReserve }: { onReserve: () => void }) {
                 )}
                 {facebook && (
                   <li>
-                    <a href={facebook} target="_blank" rel="noopener noreferrer" aria-label="Aurelia on Facebook" className={linkCls}>
+                    <a href={facebook} target="_blank" rel="noopener noreferrer" aria-label={`${siteConfig.brand} on Facebook`} className={linkCls}>
                       <FacebookIcon className="h-[1.1rem] w-[1.1rem] text-gold" aria-hidden />
                       Facebook
                     </a>
@@ -279,7 +285,7 @@ export function Footer({ onReserve }: { onReserve: () => void }) {
           className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-[#354b43] py-7"
         >
           <p className="text-xs leading-relaxed text-ivory/55">
-            © {year ?? ""} Aurelia Private Ocean Villas · Southern Coast, Sri Lanka
+            © {year ?? ""} {siteConfig.fullName} · {siteConfig.location}
             {siteConfig.footer.privacyUrl && (
               <>
                 {" · "}
@@ -312,9 +318,11 @@ export function Footer({ onReserve }: { onReserve: () => void }) {
           </button>
         </div>
 
-        <p className="max-w-3xl pb-9 text-[0.8rem] leading-relaxed text-ivory/50">
-          {siteConfig.footer.disclosure}
-        </p>
+        {siteConfig.isDemo && (
+          <p className="max-w-3xl pb-9 text-[0.8rem] leading-relaxed text-ivory/50">
+            {siteConfig.footer.disclosure}
+          </p>
+        )}
       </div>
     </footer>
   );

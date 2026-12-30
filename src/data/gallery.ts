@@ -49,6 +49,7 @@ const P = "Pexels CDN";
 const PL = "Pexels License";
 
 type Seed = Omit<GalleryPhoto, "src" | "thumbnail" | "mobileSrc" | "source" | "licence"> & {
+  custom?: Pick<GalleryPhoto, "src" | "thumbnail" | "mobileSrc" | "source" | "licence">;
   u?: string;
   p?: number;
 };
@@ -87,7 +88,8 @@ const seeds: Seed[] = [
 ];
 
 export const galleryPhotos: GalleryPhoto[] = seeds.map((s) => {
-  const { u, p, ...rest } = s;
+  const { u, p, custom, ...rest } = s;
+  if (custom) return { ...rest, ...custom };
   return {
     ...rest,
     src: u ? unsplash(u, 1920) : pexels(p!, 1920),

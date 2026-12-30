@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { HeroSlide } from "@/types/hero";
 
 /**
@@ -13,7 +14,7 @@ const unsplash = (id: string, w: number, h?: number) =>
 export const heroSlides: HeroSlide[] = [
   {
     id: "oceanfront-arrival",
-    location: "SOUTHERN COAST · SRI LANKA",
+    location: siteConfig.locationLabel.toUpperCase(),
     headlineLineOne: "Where the ocean",
     headlineLineTwo: "meets silence.",
     description:
@@ -22,7 +23,7 @@ export const heroSlides: HeroSlide[] = [
     image: {
       src: unsplash("1540541338287-41700207dee6", 2400),
       mobileSrc: unsplash("1540541338287-41700207dee6", 1080, 1620),
-      alt: "Infinity pool and coconut palms above the Indian Ocean at Aurelia",
+      alt: `Infinity pool and coconut palms above the Indian Ocean at ${siteConfig.brand}`,
       position: "center 42%",
       mobilePosition: "68% 40%",
       overlay: 0.52,
@@ -31,7 +32,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: "private-sanctuary",
-    location: "PRIVATE OCEAN VILLAS",
+    location: siteConfig.subtitle,
     headlineLineOne: "A world of",
     headlineLineTwo: "your own.",
     description:
@@ -49,7 +50,7 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: "golden-evening",
-    location: "THE AURELIA EXPERIENCE",
+    location: `THE ${siteConfig.name} EXPERIENCE`,
     headlineLineOne: "Stay a little",
     headlineLineTwo: "longer.",
     description:

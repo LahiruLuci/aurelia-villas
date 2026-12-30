@@ -85,7 +85,7 @@ export function TransferEnquiry({ open, initialPickupId, onClose }: Props) {
     setErrors(errs);
     if (Object.keys(errs).length) return;
     const lines = [
-      "Hello Aurelia,",
+      `Hello ${siteConfig.brand},`,
       "",
       "I would like to enquire about arranging a private transfer.",
       "",
@@ -259,9 +259,10 @@ export function TransferEnquiry({ open, initialPickupId, onClose }: Props) {
               </div>
               {!whatsapp && (
                 <p className="mt-4 text-xs leading-relaxed text-ocean/55">
-                  Demonstration preview — copy the message to send it once a
-                  real contact number is configured.
-                </p>
+                  {siteConfig.isDemo
+                    ? "Demonstration preview — copy the message to send it once a real contact number is configured."
+                    : "Nothing was sent. Copy the enquiry and share it with the property directly."}
+                  </p>
               )}
             </div>
           )}
