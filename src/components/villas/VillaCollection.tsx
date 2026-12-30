@@ -165,26 +165,6 @@ export function VillaCollection({
     );
   }, [active, reducedMotion, total]);
 
-  /* Preload only the next villa cover, when idle. */
-  useEffect(() => {
-    const preload = () => {
-      const img = new window.Image();
-      img.src = unsplashLoader({
-        src: nextVilla.coverImage,
-        width: 1200,
-        quality: 80,
-      });
-    };
-    const w = window as Window & {
-      requestIdleCallback?: (cb: () => void) => number;
-    };
-    if (w.requestIdleCallback) w.requestIdleCallback(preload);
-    else {
-      const t = setTimeout(preload, 1200);
-      return () => clearTimeout(t);
-    }
-  }, [nextVilla]);
-
   /* ---- Entrance choreography + subtle parallax ---- */
   useGSAP(
     () => {

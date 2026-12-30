@@ -312,7 +312,7 @@ export function DayExperience() {
                     }
                     width={1672}
                     height={941}
-                    loading={i === 0 || near ? "eager" : "lazy"}
+                    loading={near ? "eager" : "lazy"}
                     decoding="async"
                     draggable={false}
                     className="h-full w-full select-none object-cover object-center"

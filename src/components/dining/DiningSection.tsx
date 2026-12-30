@@ -106,26 +106,6 @@ export function DiningSection({
     [openMenu, openEnquiry],
   );
 
-  /* Preload + decode experience photographs before they are revealed. */
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        io.disconnect();
-        diningExperiences.forEach((exp) => {
-          const img = new window.Image();
-          img.src = unsplashLoader({ src: exp.image, width: 1400, quality: 80 });
-          img.decode?.().catch(() => undefined);
-        });
-      },
-      { rootMargin: "120% 0px" },
-    );
-    io.observe(section);
-    return () => io.disconnect();
-  }, []);
-
   /* Entrance, parallax and botanical stroke-draw, scoped to this section. */
   useEffect(() => {
     registerGsap();

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { OverlayImage } from "@/components/ui/OverlayImage";
 import {
   ArrowLeft,
   ArrowRight,
@@ -112,7 +112,7 @@ export function ExperienceDetails({
       >
         <div className="grid min-h-full lg:grid-cols-[55%_45%]">
           <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10] lg:aspect-auto lg:min-h-full">
-            <Image
+            <OverlayImage open={open}
               key={experience.id}
               loader={unsplashLoader}
               src={experience.desktopImage}

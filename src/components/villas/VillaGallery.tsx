@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { OverlayImage } from "@/components/ui/OverlayImage";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import type { Villa } from "@/types/villa";
 import { unsplashLoader } from "@/lib/imageLoader";
@@ -129,7 +129,7 @@ export function VillaGallery({
               i === index ? "opacity-100" : "pointer-events-none opacity-0",
             )}
           >
-            <Image
+            <OverlayImage open={open}
               loader={unsplashLoader}
               src={img.src}
               alt={i === index ? img.alt : ""}

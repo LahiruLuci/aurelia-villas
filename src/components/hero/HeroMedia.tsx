@@ -1,9 +1,21 @@
 "use client";
 
-import Image from "next/image";
+import type { CSSProperties } from "react";
 import { heroSlides } from "@/data/heroSlides";
 import { cx } from "@/lib/utils";
 import { unsplashLoader } from "@/lib/imageLoader";
+
+// Let the browser choose one crop before it starts downloading.
+function candidates(src: string, widths: number[]) {
+  return widths.map((width) =>
+    `${unsplashLoader({ src, width, quality: 85 })} ${width}w`
+  ).join(", ");
+}
+
+const sources = heroSlides.map(({ image }) => ({
+  mobile: candidates(image.mobileSrc, [480, 640, 828, 960, 1080, 1280, 1536]),
+  desktop: candidates(image.src, [828, 1080, 1280, 1440, 1600, 1920, 2400]),
+}));
 
 export function HeroMedia({ active }: { active: number }) {
   return (
@@ -20,32 +32,23 @@ export function HeroMedia({ active }: { active: number }) {
             )}
           >
             <div data-kenburns className="absolute inset-0 will-change-transform">
-              {/* Mobile art-directed portrait crop */}
-              <Image
-                loader={unsplashLoader}
-                src={slide.image.mobileSrc}
-                alt=""
-                fill
-                sizes="100vw"
-                quality={85}
-                priority={i === 0}
-                loading={i === 0 ? undefined : "lazy"}
-                className="hero-img object-cover md:hidden"
-                style={{ objectPosition: slide.image.mobilePosition }}
-              />
-              {/* Desktop landscape crop */}
-              <Image
-                loader={unsplashLoader}
-                src={slide.image.src}
-                alt=""
-                fill
-                sizes="100vw"
-                quality={85}
-                priority={i === 0}
-                loading={i === 0 ? undefined : "lazy"}
-                className="hero-img hidden object-cover md:block"
-                style={{ objectPosition: slide.image.position }}
-              />
+              <picture>
+                <source media="(width < 48rem)" srcSet={sources[i].mobile} sizes="100vw" />
+                <img
+                  alt=""
+                  sizes="100vw"
+                  srcSet={sources[i].desktop}
+                  src={slide.image.src}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : "low"}
+                  decoding="async"
+                  className="hero-img absolute inset-0 h-full w-full object-cover [object-position:var(--mobile-focus)] md:[object-position:var(--desktop-focus)]"
+                  style={{
+                    "--mobile-focus": slide.image.mobilePosition,
+                    "--desktop-focus": slide.image.position,
+                  } as CSSProperties}
+                />
+              </picture>
             </div>
             {/* Cinematic overlays, tuned per photograph */}
             <div
