@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
-import { siteConfig } from "@/config/site";
-import { heroSlides } from "@/data/heroSlides";
+import { homeMetadata, website } from "@/lib/siteMetadata";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -19,30 +18,7 @@ const manrope = Manrope({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: siteConfig.title,
-  description: siteConfig.description,
-  // Fictional demonstration brand: keep out of search indexes until a real
-  // property provides genuine details and content.
-  robots: { index: false, follow: false },
-  openGraph: {
-    title: siteConfig.title,
-    description: siteConfig.description,
-    type: "website",
-    images: [
-      {
-        url: heroSlides[0].image.src,
-        alt: heroSlides[0].image.alt,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: [heroSlides[0].image.src],
-  },
-};
+export const metadata: Metadata = homeMetadata;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -57,7 +33,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={`${cormorant.variable} ${manrope.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

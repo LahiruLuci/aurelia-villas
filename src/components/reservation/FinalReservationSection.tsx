@@ -566,7 +566,7 @@ export function FinalReservationSection({
             </div>,
           )}
         </div>
-        <p className="px-2 pb-2 pt-5 text-center text-sm italic text-ocean/60">
+        <p className="px-2 pb-2 pt-5 text-center text-sm italic text-ocean/75">
           Tell us when you would like to visit, and we will help you plan the rest.
         </p>
       </div>

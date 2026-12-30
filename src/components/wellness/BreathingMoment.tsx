@@ -143,7 +143,7 @@ export function BreathingMoment() {
   return (
     <div className="mx-auto grid max-w-5xl items-center gap-10 px-[var(--page-pad)] py-16 sm:py-20 lg:grid-cols-[1fr_auto_1fr] lg:gap-16">
       <div className="text-center lg:text-right">
-        <p className="label-caps mb-4 text-[#8a6f3e]">Part of the sanctuary</p>
+        <p className="label-caps mb-4 text-gold-deep">Part of the sanctuary</p>
         <h3 className="font-display text-4xl font-light leading-tight text-ocean sm:text-5xl">
           A moment to <span className="italic text-moss">breathe.</span>
         </h3>

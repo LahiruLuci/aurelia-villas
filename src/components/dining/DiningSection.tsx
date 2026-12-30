@@ -441,7 +441,7 @@ export function DiningSection({
                         <span
                           className={cx(
                             "text-xs font-medium tracking-[0.3em] transition-colors duration-500",
-                            expanded ? "text-gold" : "text-ivory/40",
+                            expanded ? "text-gold" : "text-ivory/75",
                           )}
                         >
                           {exp.number}
@@ -475,6 +475,7 @@ export function DiningSection({
                     />
                     <div
                       id={`dining-panel-${exp.id}`}
+                      inert={!expanded}
                       role="region"
                       aria-labelledby={`dining-button-${exp.id}`}
                       className="grid transition-[grid-template-rows] duration-[650ms] ease-[cubic-bezier(0.65,0,0.25,1)]"

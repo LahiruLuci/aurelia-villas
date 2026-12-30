@@ -51,9 +51,11 @@ export function Footer({ onReserve }: { onReserve: () => void }) {
   }, []);
 
   const scrollToId = (id: string) => {
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
   };
 
   useGSAP(
@@ -299,7 +301,7 @@ export function Footer({ onReserve }: { onReserve: () => void }) {
           <button
             type="button"
             onClick={() =>
-              window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
+              scrollToId("main-content")
             }
             className="group inline-flex min-h-11 cursor-pointer items-center gap-3 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-ivory/75 transition-colors hover:text-gold-light"
           >

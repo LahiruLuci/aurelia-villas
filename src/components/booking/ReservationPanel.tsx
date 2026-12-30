@@ -49,7 +49,7 @@ export function ReservationPanel({
 
   useEffect(() => {
     if (!open) return;
-    const t = setTimeout(() => closeRef.current?.focus({ preventScroll: true }), 500);
+    const t = requestAnimationFrame(() => closeRef.current?.focus({ preventScroll: true }));
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "Tab" && panelRef.current) {
@@ -61,16 +61,16 @@ export function ReservationPanel({
         const last = els[els.length - 1];
         if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
-          last.focus({ preventScroll: true });
+          last.focus();
         } else if (!e.shiftKey && document.activeElement === last) {
           e.preventDefault();
-          first.focus({ preventScroll: true });
+          first.focus();
         }
       }
     };
     document.addEventListener("keydown", onKey);
     return () => {
-      clearTimeout(t);
+      cancelAnimationFrame(t);
       document.removeEventListener("keydown", onKey);
     };
   }, [open, onClose]);
@@ -90,6 +90,9 @@ export function ReservationPanel({
     setErrors(errs);
     if (Object.keys(errs).length) {
       setPreview(null);
+      requestAnimationFrame(() => {
+        panelRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      });
       return;
     }
     const url = whatsappInquiryUrl(form);
@@ -130,7 +133,7 @@ export function ReservationPanel({
       <button
         type="button"
         aria-label="Close reservation panel"
-        tabIndex={open ? 0 : -1}
+        tabIndex={-1}
         onClick={onClose}
         className={cx(
           "backdrop-fade absolute inset-0 cursor-pointer bg-overlay/60 backdrop-blur-[2px]",
@@ -153,7 +156,7 @@ export function ReservationPanel({
       >
         <div className="flex items-start justify-between px-6 pb-2 pt-7 sm:px-9 sm:pt-9">
           <div>
-            <p className="label-caps mb-3 flex items-center gap-3 text-gold">
+            <p className="label-caps mb-3 flex items-center gap-3 text-gold-deep">
               <span className="h-px w-8 bg-gold" aria-hidden />
               {siteConfig.location}
             </p>
@@ -170,7 +173,7 @@ export function ReservationPanel({
             {summary && (
               <p className="mt-4 border-y border-ocean/10 py-3" aria-live="polite">
                 <span className="font-display text-xl font-light">{summary.range}</span>
-                <span className="mt-0.5 block text-[0.68rem] uppercase tracking-[0.16em] text-ocean/60">
+                <span className="mt-0.5 block text-[0.68rem] uppercase tracking-[0.16em] text-ocean/75">
                   {summary.detail}
                 </span>
               </p>
@@ -194,6 +197,7 @@ export function ReservationPanel({
               <input
                 id="check-in"
                 type="date"
+                required
                 min={today}
                 value={form.checkIn}
                 aria-invalid={Boolean(errors.checkIn)}
@@ -208,6 +212,7 @@ export function ReservationPanel({
               <input
                 id="check-out"
                 type="date"
+                required
                 min={form.checkIn || today}
                 value={form.checkOut}
                 aria-invalid={Boolean(errors.checkOut)}
@@ -221,6 +226,7 @@ export function ReservationPanel({
               <label htmlFor="adults" className={labelCls}>Adults</label>
               <input
                 id="adults"
+                aria-describedby={errors.adults ? "adults-error" : undefined}
                 type="number"
                 inputMode="numeric"
                 min={1}
@@ -230,12 +236,13 @@ export function ReservationPanel({
                 onChange={(e) => set("adults", Number(e.target.value))}
                 className="field"
               />
-              {errors.adults && <p className={errCls}>{errors.adults}</p>}
+              {errors.adults && <p id="adults-error" className={errCls}>{errors.adults}</p>}
             </div>
             <div>
               <label htmlFor="children" className={labelCls}>Children</label>
               <input
                 id="children"
+                aria-describedby={errors.children ? "children-error" : undefined}
                 type="number"
                 inputMode="numeric"
                 min={0}
@@ -245,7 +252,7 @@ export function ReservationPanel({
                 onChange={(e) => set("children", Number(e.target.value))}
                 className="field"
               />
-              {errors.children && <p className={errCls}>{errors.children}</p>}
+              {errors.children && <p id="children-error" className={errCls}>{errors.children}</p>}
             </div>
           </div>
 
@@ -253,6 +260,8 @@ export function ReservationPanel({
             <label htmlFor="villa" className={labelCls}>Preferred villa</label>
             <select
               id="villa"
+              aria-invalid={Boolean(errors.villaId)}
+              aria-describedby={errors.villaId ? "villa-error" : undefined}
               value={form.villaId}
               onChange={(e) => set("villaId", e.target.value)}
               className="field cursor-pointer"
@@ -262,12 +271,12 @@ export function ReservationPanel({
                 <option key={v.id} value={v.id}>{v.name} · up to {v.guestCapacity} guests</option>
               ))}
             </select>
-            {errors.villaId && <p className={errCls} role="alert">{errors.villaId}</p>}
+            {errors.villaId && <p id="villa-error" className={errCls} role="alert">{errors.villaId}</p>}
           </div>
 
           <div>
             <label htmlFor="guest-message" className={labelCls}>
-              Message <span className="normal-case tracking-normal text-ocean/50">(optional)</span>
+              Message <span className="normal-case tracking-normal text-ocean/75">(optional)</span>
             </label>
             <textarea
               id="guest-message"
@@ -275,7 +284,7 @@ export function ReservationPanel({
               value={form.message}
               onChange={(e) => set("message", e.target.value)}
               placeholder="A honeymoon, a quiet corner, breakfast by the pool…"
-              className="field resize-none placeholder:text-ocean/35"
+              className="field resize-none placeholder:text-ocean/75"
             />
           </div>
 
@@ -285,7 +294,7 @@ export function ReservationPanel({
 
           {preview && (
             <div className="border border-ocean/15 bg-pearl p-5" role="status">
-              <p className="label-caps !text-[0.62rem] text-gold">
+              <p className="label-caps !text-[0.62rem] text-gold-deep">
                 {whatsappConfigured ? "Inquiry opened in WhatsApp" : "Your inquiry preview"}
               </p>
               <pre className="mt-3 whitespace-pre-wrap font-sans text-sm leading-relaxed text-ocean/85">
@@ -293,7 +302,7 @@ export function ReservationPanel({
               </pre>
               {!whatsappConfigured && (
                 <>
-                  <p className="mt-3 text-xs leading-relaxed text-ocean/60">
+                  <p className="mt-3 text-xs leading-relaxed text-ocean/75">
                     This demonstration has no WhatsApp number configured yet, so
                     nothing was sent. Copy the inquiry to share it manually.
                   </p>
@@ -312,7 +321,7 @@ export function ReservationPanel({
                 </>
               )}
               {whatsappConfigured && (
-                <p className="mt-3 flex items-center gap-2 text-xs text-ocean/60">
+                <p className="mt-3 flex items-center gap-2 text-xs text-ocean/75">
                   <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden />
                   Press send in WhatsApp to deliver your inquiry.
                 </p>

@@ -425,14 +425,14 @@ export function LocationSection({
               />
             </div>
           </div>
-          <p className="loc-fade mt-4 text-center text-[11px] uppercase tracking-[0.18em] text-ocean/50 lg:text-left">
+          <p className="loc-fade mt-4 text-center text-[11px] uppercase tracking-[0.18em] text-ocean/75 lg:text-left">
             Illustrative location for this demonstration · Illustrative journey route
           </p>
         </div>
 
         {/* Editorial introduction */}
         <div className="order-1 lg:order-none lg:pl-8">
-          <p className="loc-fade text-[11px] font-medium uppercase tracking-[0.24em] text-[#AE8952]">
+          <p className="loc-fade text-[11px] font-medium uppercase tracking-[0.24em] text-gold-deep">
             Find Your Way
           </p>
           <h2 className="mt-4 font-display text-[clamp(2.75rem,6vw,6.5rem)] font-light leading-[1.02]">
@@ -463,7 +463,7 @@ export function LocationSection({
         {/* Arrival selection + information */}
         <div className="order-3 lg:order-none lg:pl-8">
           <div id="loc-selector" className="loc-fade relative z-40 mt-2 lg:mt-12">
-            <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-ocean/55">
+            <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-ocean/75">
               Arriving From
             </p>
             <button
@@ -478,7 +478,7 @@ export function LocationSection({
               <ChevronDown
                 size={19}
                 strokeWidth={1.5}
-                className={`shrink-0 text-[#AE8952] transition-transform duration-300 ${dropdownOpen ? "rotate-180" : ""}`}
+                className={`shrink-0 text-gold-deep transition-transform duration-300 ${dropdownOpen ? "rotate-180" : ""}`}
               />
             </button>
             {dropdownOpen && (
@@ -530,7 +530,7 @@ export function LocationSection({
             </p>
             <dl className="mt-6 grid grid-cols-2 gap-5 border-y border-[#D5CEBD] py-5">
               <div>
-                <dt className="text-[10px] font-medium uppercase tracking-[0.22em] text-ocean/55">
+                <dt className="text-[10px] font-medium uppercase tracking-[0.22em] text-ocean/75">
                   Travel time
                 </dt>
                 <dd className="mt-1.5 text-[15px] text-ocean">
@@ -540,7 +540,7 @@ export function LocationSection({
                 </dd>
               </div>
               <div>
-                <dt className="text-[10px] font-medium uppercase tracking-[0.22em] text-ocean/55">
+                <dt className="text-[10px] font-medium uppercase tracking-[0.22em] text-ocean/75">
                   Transfer options
                 </dt>
                 <dd className="mt-1.5 text-[15px] text-ocean">Available on request.</dd>
@@ -586,7 +586,7 @@ export function LocationSection({
               </a>
             )}
           </div>
-          <p className="loc-fade mt-5 font-display text-lg italic text-[#536B5E]/80">
+          <p className="loc-fade mt-5 font-display text-lg italic text-[#536B5E]">
             The journey is part of the experience.
           </p>
         </div>

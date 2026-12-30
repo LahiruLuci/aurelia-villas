@@ -349,7 +349,7 @@ export function VillaCollection({
               onClick={() => select(i)}
               className={cx(
                 "group flex min-h-11 cursor-pointer items-baseline gap-2.5 pb-4 pt-2 text-left transition-colors duration-500 sm:gap-3",
-                i === active ? "text-ocean" : "text-ocean/45 hover:text-ocean/75",
+                i === active ? "text-ocean" : "text-ocean/75 hover:text-ocean/75",
               )}
             >
               <span className="text-[0.65rem] font-medium tabular-nums tracking-[0.2em] text-gold-deep">
@@ -504,7 +504,7 @@ export function VillaCollection({
                 style={{ width: `${((active + 1) / total) * 100}%` }}
               />
             </span>
-            <span className="text-sm tabular-nums tracking-[0.2em] text-ocean/45">
+            <span className="text-sm tabular-nums tracking-[0.2em] text-ocean/75">
               {String(total).padStart(2, "0")}
             </span>
           </div>
@@ -582,7 +582,7 @@ export function VillaCollection({
             >
               <ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden />
             </button>
-            <span className="ml-3 text-xs uppercase tracking-[0.18em] text-ocean/45 md:hidden">
+            <span className="ml-3 text-xs uppercase tracking-[0.18em] text-ocean/75 md:hidden">
               Swipe to explore
             </span>
           </div>
