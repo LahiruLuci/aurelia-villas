@@ -1,9 +1,9 @@
-import { siteConfig } from "@/config/site";
+import { sections, siteConfig } from "@/config/site";
 
 const { email, phoneDisplay, whatsappNumber } = siteConfig.contact;
 export const hasContact = Boolean(email || phoneDisplay || whatsappNumber);
 
-export type NavAction = "a-day-at-aurelia" | "home" | "villas" | "dining" | "wellness" | "experiences" | "gallery" | "location" | "contact" | "reserve" | "soon";
+export type NavAction = (typeof destinations)[number]["action"] | "home" | "contact" | "soon";
 
 export interface NavItem {
   label: string;
@@ -12,19 +12,26 @@ export interface NavItem {
   note?: string;
 }
 
-/**
- * Future homepage sections are configurable here. Until a section exists,
- * its item renders as a quiet "coming soon" entry — never a broken link.
- * When a section ships, change its action (or add an href) in this file.
- */
+// Retain existing anchors so shared links keep working.
+const destinations = [
+  { key: "discovery", action: "discover", label: "Discover" },
+  { key: "villas", action: "villas", label: "Our Villas" },
+  { key: "day", action: "a-day-at-aurelia", label: `A Day at ${siteConfig.brand}` },
+  { key: "dining", action: "dining", label: "Dining" },
+  { key: "wellness", action: "wellness", label: "Wellness" },
+  { key: "experiences", action: "experiences", label: "Experiences" },
+  { key: "gallery", action: "gallery", label: "Gallery" },
+  { key: "location", action: "location", label: "Location" },
+  { key: "booking", action: "reserve", label: "Plan Your Stay" },
+] as const;
+
+const enabled = destinations.filter(({ key }) => sections[key]);
+export const firstSection = enabled[0]?.action ?? "contact";
+export const explore = enabled.find(({ key }) => key === "villas")
+  ?? enabled.find(({ key }) => key !== "discovery")
+  ?? { action: "contact" as const, label: hasContact ? "Contact Us" : "More Information" };
 export const navigation: NavItem[] = [
   { label: "Home", action: "home" },
-  { label: "Our Villas", action: "villas" },
-  { label: "A Day at Aurelia", action: "a-day-at-aurelia" },
-  { label: "Dining", action: "dining" },
-  { label: "Wellness", action: "wellness" },
-  { label: "Experiences", action: "experiences" },
-  { label: "Gallery", action: "gallery" },
-  { label: "Location", action: "location" },
+  ...enabled.filter(({ key }) => key !== "booking" && key !== "discovery"),
   ...(hasContact ? [{ label: "Contact", action: "contact" } as const] : []),
 ];

@@ -1,3 +1,4 @@
+import { siteConfig, sections } from "@/config/site";
 /** Anchor percentages refer to the entire 3:2 source photograph. */
 export type PropertyHotspot = {
   id: string;
@@ -17,11 +18,11 @@ export type PropertyHotspot = {
 };
 
 export const discoveryContent = {
-  label: "THE AURELIA EXPERIENCE",
+  label: `THE ${siteConfig.name} EXPERIENCE`,
   headingLineOne: "A little closer",
   headingLineTwo: "to paradise.",
   description:
-    "Tucked between swaying coconut palms and the endless blue of the Indian Ocean, Aurelia is a private retreat on Sri Lanka\u2019s southern coast. A place to slow down, reconnect and rediscover the simple pleasure of being away.",
+    `Tucked between swaying coconut palms and the endless blue of the Indian Ocean, ${siteConfig.brand} is a private retreat on Sri Lanka\u2019s southern coast. A place to slow down, reconnect and rediscover the simple pleasure of being away.`,
   actionLabel: "Discover the Property",
   closingLine: "Your own rhythm, by the ocean.",
   closingActionLabel: "Explore Our Villas",
@@ -57,7 +58,7 @@ export const propertyHotspots: PropertyHotspot[] = [
     x: 58,
     y: 45,
     panelSide: "left",
-    action: "villas",
+    action: sections.villas ? "villas" : undefined,
     actionLabel: "Explore Our Villas",
   },
   {

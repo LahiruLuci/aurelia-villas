@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "client": "node scripts/new-client.mjs",
     "predev": "node scripts/decode-day-images.mjs",
     "dev": "next dev",
     "prebuild": "node scripts/decode-day-images.mjs",

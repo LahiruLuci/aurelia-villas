@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 /**
  * Phase 07 — BEYOND AURELIA. Configurable demonstration experiences:
  * no prices, distances, travel times, availability or wildlife sightings
@@ -11,7 +12,7 @@ const pexels = (id: number, w: number, h: number) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}&h=${h}`;
 
 export const experiencesIntro = {
-  label: "Beyond Aurelia",
+  label: `Beyond ${siteConfig.brand}`,
   heading: "Beyond the villa.",
   headingSecond: "Into the island.",
   description:

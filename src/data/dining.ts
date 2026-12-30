@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 const unsplash = (id: string, w: number, h: number) =>
   `https://images.unsplash.com/photo-${id}?q=80&w=${w}&h=${h}&auto=format&fit=crop`;
 
@@ -14,7 +15,7 @@ export const diningIntro = {
   headingSecond: "the island.",
   italicPhrase: "Moments to savour.",
   description:
-    "From a slow breakfast by the ocean to a candlelit dinner beneath the stars, every meal at Aurelia is an invitation to discover the flavours of Sri Lanka.",
+    `From a slow breakfast by the ocean to a candlelit dinner beneath the stars, every meal at ${siteConfig.brand} is an invitation to discover the flavours of Sri Lanka.`,
   image: unsplash("1414235077428-338989a2e8c0", 1200, 1500),
   imageAlt:
     "Candlelit fine-dining table with wine glasses and a beautifully plated dish",
@@ -168,7 +169,7 @@ export const diningMenu = {
       label: "Island Kitchen",
       dishes: [
         {
-          name: "Aurelia Rice and Curry",
+          name: `${siteConfig.brand} Rice and Curry`,
           description:
             "A selection of seasonal vegetable curries, dhal, sambol and fragrant rice.",
         },

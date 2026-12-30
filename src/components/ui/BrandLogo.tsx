@@ -1,8 +1,15 @@
+import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { cx } from "@/lib/utils";
 
 /** Original minimal emblem: rising sun over an ocean horizon. */
 export function BrandMark({ className }: { className?: string }) {
+  if (siteConfig.logo) {
+    return (
+      <Image src={siteConfig.logo} alt="" width={80} height={40} unoptimized
+        className={cx("h-4 w-8 object-contain", className)} />
+    );
+  }
   return (
     <svg
       viewBox="0 0 40 20"

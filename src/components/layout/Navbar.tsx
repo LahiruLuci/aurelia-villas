@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig, sections } from "@/config/site";
 
 import { ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -71,7 +72,7 @@ export function Navbar({
         <button
           type="button"
           onClick={onHome}
-          aria-label="Aurelia — home"
+          aria-label={`${siteConfig.brand} — home`}
           className="cursor-pointer justify-self-center px-2 py-1"
         >
           <BrandLogo compact={scrolled && !menuOpen} />
@@ -79,24 +80,26 @@ export function Navbar({
 
         {/* Right: reserve */}
         <div className="flex items-center justify-end">
-          <button
-            type="button"
-            onClick={onReserve}
-            className={cx(
-              "btn-fill group inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[2px] border px-3.5 py-2.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] transition-colors duration-500 sm:px-6 sm:text-[0.72rem]",
-              light
-                ? "border-ivory/70 text-ivory hover:text-ocean focus-visible:text-ocean"
-                : "btn-fill-dark border-ocean/60 text-ocean hover:text-ivory focus-visible:text-ivory",
-            )}
-          >
-            <span className="hidden sm:inline">Reserve a Stay</span>
-            <span className="sm:hidden">Reserve</span>
-            <ArrowUpRight
-              className="btn-arrow h-3.5 w-3.5 shrink-0"
-              strokeWidth={1.25}
-              aria-hidden
-            />
-          </button>
+          {sections.booking && (
+            <button
+              type="button"
+              onClick={onReserve}
+              className={cx(
+                "btn-fill group inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[2px] border px-3.5 py-2.5 text-[0.65rem] font-medium uppercase tracking-[0.2em] transition-colors duration-500 sm:px-6 sm:text-[0.72rem]",
+                light
+                  ? "border-ivory/70 text-ivory hover:text-ocean focus-visible:text-ocean"
+                  : "btn-fill-dark border-ocean/60 text-ocean hover:text-ivory focus-visible:text-ivory",
+              )}
+            >
+              <span className="hidden sm:inline">Reserve a Stay</span>
+              <span className="sm:hidden">Reserve</span>
+              <ArrowUpRight
+                className="btn-arrow h-3.5 w-3.5 shrink-0"
+                strokeWidth={1.25}
+                aria-hidden
+              />
+            </button>
+          )}
         </div>
       </div>
       <div

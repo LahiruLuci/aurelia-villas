@@ -287,7 +287,7 @@ export function ExperienceEnquiry({
       .filter((x) => form.selected.includes(x.id))
       .map((x) => x.enquiryValue);
     const lines = [
-      "Hello Aurelia, I would love to plan an island experience.",
+      `Hello ${siteConfig.brand}, I would love to plan an island experience.`,
       "",
       `Experiences: ${names.join("; ")}`,
       `Preferred date: ${form.date}`,
@@ -520,8 +520,9 @@ export function ExperienceEnquiry({
                   </a>
                 ) : (
                   <p className="self-center text-xs leading-relaxed text-body-green">
-                    WhatsApp is not configured for this demo yet — copy the
-                    enquiry to send it your way.
+                    {siteConfig.isDemo
+                    ? "WhatsApp is not configured for this demo yet — copy the enquiry to send it your way."
+                    : "Nothing was sent. Copy the enquiry and share it with the property directly."}
                   </p>
                 )}
               </div>

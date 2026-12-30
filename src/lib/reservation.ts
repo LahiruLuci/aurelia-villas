@@ -152,9 +152,9 @@ export function buildInquiryMessage(inquiry: ReservationInquiry): string {
   const villa = villas.find((v) => v.id === inquiry.villaId);
   const nights = nightsBetween(inquiry.checkIn, inquiry.checkOut);
   const lines = [
-    "Hello Aurelia,",
+    `Hello ${siteConfig.brand},`,
     "",
-    "I would like to enquire about a stay at Aurelia Private Ocean Villas.",
+    `I would like to enquire about a stay at ${siteConfig.fullName}.`,
     "",
     `Check-in: ${formatDateLong(inquiry.checkIn)}`,
     `Check-out: ${formatDateLong(inquiry.checkOut)}`,

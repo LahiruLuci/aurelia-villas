@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/config/site";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
@@ -360,7 +361,7 @@ export function GallerySection({
   const heading = (mobile: boolean) => (
     <>
       <p className={cx("label-caps text-[#d5be94]", mobile ? "g-m-fade" : "g-fade g-label")}>
-        The Aurelia Gallery
+        The {siteConfig.brand} Gallery
       </p>
       <h2
         className={cx(
@@ -450,7 +451,7 @@ export function GallerySection({
     <section
       ref={rootRef}
       id="gallery"
-      aria-label="The Aurelia Gallery"
+      aria-label={`The ${siteConfig.brand} Gallery`}
       className="relative overflow-hidden bg-[#091c1b] text-[#f8f5ef]"
     >
       {/* ——— Desktop floating exhibition ——— */}

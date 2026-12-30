@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 /**
  * Phase 09 — THE JOURNEY TO AURELIA.
  *
@@ -5,7 +6,7 @@
  * coordinates. The destination is shown only as a broad southern-coastal
  * region, routes are illustrative, and no distances, durations, prices or
  * exact directions are displayed. A future hotel owner sets
- * `propertyLocation.isDemo = false` with a real address/coordinates (and
+ * `isDemo = false in src/config/site.ts` with a real address/coordinates (and
  * optional verified distance/duration per arrival point) to enable the
  * Google Maps directions action — see src/lib/directions.ts.
  *
@@ -51,10 +52,11 @@ export interface PropertyLocation {
 }
 
 export const propertyLocation: PropertyLocation = {
-  name: "Aurelia — Private Ocean Villas",
-  region: "Southern Coast, Sri Lanka",
-  isDemo: true,
-  illustrativeRegion: { lat: 5.98, lng: 80.38 },
+  ...siteConfig.map,
+  name: siteConfig.fullName,
+  region: siteConfig.location,
+  isDemo: siteConfig.isDemo,
+  illustrativeRegion: siteConfig.map.coordinates ?? siteConfig.map.illustrativeRegion,
 };
 
 /* ---- Map projection (shared by outline, markers and routes) ---- */
@@ -151,7 +153,7 @@ export const arrivalPoints: ArrivalPoint[] = [
     coordinates: { lat: 5.9483, lng: 80.4716 },
     journeyTitle: "Already by the ocean",
     description:
-      "From Mirissa’s palm-lined bay, continue a little further along the coast to the quiet of Aurelia.",
+      `From Mirissa’s palm-lined bay, continue a little further along the coast to the quiet of ${siteConfig.brand}.`,
     image: pexels(35637889),
     imageAlt: "Coconut palms above the curved bay and turquoise water at Mirissa",
     imageCaption: "The bay at Mirissa.",

@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/config/site";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -185,14 +186,14 @@ export function GalleryViewer({
       ref={rootRef}
       role="dialog"
       aria-modal="true"
-      aria-label="Aurelia photography gallery"
+      aria-label={`${siteConfig.brand} photography gallery`}
       className="flex h-full flex-col bg-[#090e0d] text-[#f8f5ef]"
       style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       {/* Top bar */}
       <div className="relative z-20 flex items-start justify-between px-5 pt-5 sm:px-8">
         <div className={chromeCls}>
-          <p className="font-display text-base uppercase tracking-[0.35em]">Aurelia</p>
+          <p className="font-display text-base uppercase tracking-[0.35em]">{siteConfig.brand}</p>
           <p className="mt-1 text-[0.58rem] uppercase tracking-[0.3em] text-[#d8d0be]/70">
             The Gallery
           </p>

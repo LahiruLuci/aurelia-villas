@@ -327,7 +327,7 @@ export function FinalReservationSection({
           >
             <p data-closing-fade className="label-caps flex items-center justify-center gap-4 text-gold-light">
               <span className="h-px w-10 bg-gold/70" aria-hidden />
-              Your Aurelia Escape
+              Your {siteConfig.brand} Escape
               <span className="h-px w-10 bg-gold/70" aria-hidden />
             </p>
             <h2 className="mt-5 font-display text-[clamp(2.9rem,11vw,4rem)] font-light leading-[1.02] tracking-[-0.015em] md:text-[clamp(4.25rem,7.5vw,8.125rem)] md:leading-[0.98]">
@@ -341,7 +341,7 @@ export function FinalReservationSection({
               </span>
             </h2>
             <p data-closing-fade className="mx-auto mt-5 max-w-md text-[0.95rem] leading-relaxed text-ivory/85 sm:text-base">
-              Your private escape on the southern coast of Sri Lanka is waiting.
+              {siteConfig.closingLine}
             </p>
             <button
               type="button"

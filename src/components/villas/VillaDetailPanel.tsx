@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig, sections } from "@/config/site";
 
 import { useEffect, useRef } from "react";
 import { OverlayImage } from "@/components/ui/OverlayImage";
@@ -139,7 +140,7 @@ export function VillaDetailPanel({
 
           <div className="mt-7 border-t border-divider pt-6">
             <p className="label-caps !text-[0.62rem] text-ocean/60">
-              Villa details · demonstration
+              Villa details{siteConfig.isDemo && " · demonstration"}
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3.5">
               {villa.amenities.map((a) => (
@@ -154,19 +155,23 @@ export function VillaDetailPanel({
             </ul>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onReserve(villa.reservationValue)}
-            className="btn-fill btn-fill-dark mt-9 inline-flex min-h-[3.25rem] w-full cursor-pointer items-center justify-center gap-3 rounded-[2px] border border-ocean bg-ocean px-6 py-3 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-ivory"
-          >
-            Check Availability
-            <ArrowRight className="btn-arrow h-4 w-4" strokeWidth={1.25} aria-hidden />
-          </button>
-          <p className="mt-4 text-xs leading-relaxed text-ocean/55">
-            Demonstration villa — details are illustrative and will be replaced
-            with a real property&apos;s residences before launch. No live
-            availability is shown.
-          </p>
+          {sections.booking && (
+            <button
+              type="button"
+              onClick={() => onReserve(villa.reservationValue)}
+              className="btn-fill btn-fill-dark mt-9 inline-flex min-h-[3.25rem] w-full cursor-pointer items-center justify-center gap-3 rounded-[2px] border border-ocean bg-ocean px-6 py-3 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-ivory"
+            >
+              Check Availability
+              <ArrowRight className="btn-arrow h-4 w-4" strokeWidth={1.25} aria-hidden />
+            </button>
+          )}
+          {siteConfig.isDemo && (
+            <p className="mt-4 text-xs leading-relaxed text-ocean/55">
+              Demonstration villa — details are illustrative and will be replaced
+              with a real property&apos;s residences before launch. No live
+              availability is shown.
+            </p>
+          )}
         </div>
       </div>
     </div>

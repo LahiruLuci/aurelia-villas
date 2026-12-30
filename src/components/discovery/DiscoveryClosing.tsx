@@ -1,5 +1,6 @@
 "use client";
 
+import { explore } from "@/config/navigation";
 import { ArrowRight } from "lucide-react";
 import { discoveryContent } from "@/data/propertyDiscovery";
 import { BrandMark } from "@/components/ui/BrandLogo";
@@ -25,7 +26,7 @@ export function DiscoveryClosing({
           onClick={onExploreVillas}
           className="group inline-flex items-center gap-3 whitespace-nowrap text-[0.72rem] font-medium uppercase tracking-[0.22em] text-ocean md:justify-self-end"
         >
-          <span className="link-line">{discoveryContent.closingActionLabel}</span>
+          <span className="link-line">{explore.action === "villas" ? discoveryContent.closingActionLabel : explore.label}</span>
           <ArrowRight
             className="h-4 w-4 text-gold-deep transition-transform duration-500 group-hover:translate-x-1"
             strokeWidth={1.25}

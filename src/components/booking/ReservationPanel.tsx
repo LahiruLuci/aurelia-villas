@@ -303,8 +303,9 @@ export function ReservationPanel({
               {!whatsappConfigured && (
                 <>
                   <p className="mt-3 text-xs leading-relaxed text-ocean/75">
-                    This demonstration has no WhatsApp number configured yet, so
-                    nothing was sent. Copy the inquiry to share it manually.
+                    {siteConfig.isDemo
+                    ? "This demonstration has no WhatsApp number configured yet, so nothing was sent. Copy the inquiry to share it manually."
+                    : "Nothing was sent. Copy the enquiry and share it with the property directly."}
                   </p>
                   <button
                     type="button"

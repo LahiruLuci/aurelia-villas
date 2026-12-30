@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { siteConfig } from "@/config/site";
+import { siteConfig, sections } from "@/config/site";
+import { firstSection } from "@/config/navigation";
 import { heroSlides } from "@/data/heroSlides";
 import { testimonials } from "@/data/testimonials";
 import { EASE, gsap, registerGsap, useGSAP } from "@/lib/animations";
@@ -32,6 +33,8 @@ export function HeroSection({
 
   const total = heroSlides.length;
   const slide = heroSlides[index];
+  const review = sections.testimonials && (siteConfig.isDemo || siteConfig.verifiedReviews)
+    && testimonials[slide.testimonialIndex];
   const paused =
     userPaused || reading || tabHidden || !inView || overlaysOpen || reduced;
 
@@ -81,7 +84,7 @@ export function HeroSection({
       );
 
       if (reduced) {
-        gsap.set([lines, fades, testimonial, author], { clearProps: "all" });
+        gsap.set([lines, fades, testimonial, author].filter(Boolean), { clearProps: "all" });
         return;
       }
 
@@ -119,8 +122,9 @@ export function HeroSection({
           { y: 26, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.9, stagger: 0.12 },
           first ? 0.35 : 0.2,
-        )
-        .fromTo(
+        );
+      if (!testimonial || !author) return;
+      tl.fromTo(
           testimonial,
           { y: 18, opacity: 0 },
           { y: 0, opacity: 1, duration: 1 },
@@ -187,7 +191,7 @@ export function HeroSection({
     <section
       ref={rootRef}
       aria-roledescription="carousel"
-      aria-label="Aurelia Private Ocean Villas"
+      aria-label={siteConfig.fullName}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       onTouchStart={(e) => {
@@ -225,12 +229,14 @@ export function HeroSection({
       >
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(19rem,0.75fr)] lg:gap-16 xl:gap-24">
           <HeroContent key={`content-${slide.id}`} slide={slide} onExplore={onExplore} />
-          <div className="lg:justify-self-end lg:pb-2">
-            <HeroTestimonial
-              testimonial={testimonials[slide.testimonialIndex]}
-              onHoverChange={setReading}
-            />
-          </div>
+          {review && (
+            <div className="lg:justify-self-end lg:pb-2">
+              <HeroTestimonial
+                testimonial={review}
+                onHoverChange={setReading}
+              />
+            </div>
+          )}
         </div>
 
         {/* Bottom bar: controls · scroll cue */}
@@ -250,7 +256,7 @@ export function HeroSection({
             }}
           />
           <a
-            href="#discover"
+            href={`#${firstSection}`}
             className="group absolute left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex"
             aria-label="Scroll to discover"
           >

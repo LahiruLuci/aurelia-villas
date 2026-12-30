@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/config/site";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, registerGsap, EASE } from "@/lib/animations";
@@ -244,9 +245,13 @@ export function DayExperience() {
 
   const skip = () => {
     scrollTweenRef.current?.kill();
-    const dining = document.getElementById("dining");
-    if (dining) {
-      const y = dining.getBoundingClientRect().top + window.scrollY;
+    const next = sectionRef.current?.nextElementSibling ?? document.getElementById("contact");
+    if (next) {
+      if (reduced) {
+        next.scrollIntoView({ behavior: "instant" });
+        return;
+      }
+      const y = next.getBoundingClientRect().top + window.scrollY;
       gsap.to(window, { scrollTo: { y, autoKill: false }, duration: 0.9, ease: "power2.inOut" });
     }
   };
@@ -259,7 +264,7 @@ export function DayExperience() {
     <section
       ref={sectionRef}
       id="a-day-at-aurelia"
-      aria-label="A day at Aurelia"
+      aria-label={`A day at ${siteConfig.brand}`}
       className="bg-ivory text-ocean"
     >
       {/* Editorial entrance */}
@@ -357,8 +362,8 @@ export function DayExperience() {
         >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="label-caps">A Day at Aurelia</p>
-              <p className="label-caps mt-2 opacity-75">Southern Coast · Sri Lanka</p>
+              <p className="label-caps">A Day at {siteConfig.brand}</p>
+              <p className="label-caps mt-2 opacity-75">{siteConfig.locationLabel}</p>
             </div>
             <div className="text-right">
               <span

@@ -1,5 +1,6 @@
 "use client";
 
+import { explore } from "@/config/navigation";
 import { PremiumButton } from "@/components/ui/PremiumButton";
 import type { HeroSlide } from "@/types/hero";
 
@@ -36,7 +37,7 @@ export function HeroContent({
         {slide.description}
       </p>
       <div data-hero-fade className="mt-8 flex flex-wrap items-center gap-5 sm:mt-10">
-        <PremiumButton onClick={onExplore}>{slide.cta}</PremiumButton>
+        <PremiumButton onClick={onExplore}>{explore.action === "villas" ? slide.cta : explore.label}</PremiumButton>
       </div>
     </div>
   );

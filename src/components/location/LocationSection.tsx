@@ -1,4 +1,5 @@
 "use client";
+import { siteConfig } from "@/config/site";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
@@ -250,7 +251,7 @@ export function LocationSection({
     <section
       ref={rootRef}
       id="location"
-      aria-label="The journey to Aurelia — location and arrival"
+      aria-label={`The journey to ${siteConfig.brand} — location and arrival`}
       className="relative overflow-hidden bg-[#F3EFE5] text-ocean"
     >
       <div className="mx-auto grid max-w-[1550px] grid-cols-1 gap-10 px-[var(--page-pad)] py-20 md:py-28 lg:grid-cols-[55%_45%] lg:grid-rows-[auto_1fr] lg:gap-x-6 lg:gap-y-0">
@@ -261,7 +262,7 @@ export function LocationSection({
               viewBox={`0 0 ${MAP_VIEWBOX.width} ${MAP_VIEWBOX.height}`}
               className="block h-auto w-full max-md:max-h-[460px]"
               role="img"
-              aria-label="Illustrated map of Sri Lanka showing arrival points and an illustrative journey route to the southern coast"
+              aria-label={`Illustrated map of Sri Lanka showing arrival points and an illustrative journey route to the ${siteConfig.region.toLowerCase()}`}
             >
               <defs>
                 <clipPath id="loc-land-clip">
@@ -358,7 +359,7 @@ export function LocationSection({
                   fill="#102C2C" fontWeight="600"
                   fontFamily="var(--font-manrope), sans-serif" letterSpacing="2"
                 >
-                  AURELIA
+                  {siteConfig.name}
                 </text>
                 <text
                   x={DEST.x} y="562" textAnchor="middle"
@@ -367,7 +368,7 @@ export function LocationSection({
                   fontFamily="var(--font-cormorant), Georgia, serif"
                   fontStyle="italic"
                 >
-                  Southern Coast
+                  {siteConfig.region}
                 </text>
               </g>
             </svg>
@@ -426,7 +427,7 @@ export function LocationSection({
             </div>
           </div>
           <p className="loc-fade mt-4 text-center text-[11px] uppercase tracking-[0.18em] text-ocean/75 lg:text-left">
-            Illustrative location for this demonstration · Illustrative journey route
+            {siteConfig.isDemo ? "Illustrative location for this demonstration · Illustrative journey route" : "Illustrative journey route"}
           </p>
         </div>
 
@@ -444,8 +445,7 @@ export function LocationSection({
             </span>
           </h2>
           <p className="loc-fade mt-4 max-w-md text-base leading-[1.75] text-[#56615A] md:text-[17px]">
-            An island away from the ordinary, closer than you imagine. Let us
-            guide you towards the quiet beauty of Sri Lanka’s southern coast.
+            {siteConfig.arrivalCopy}
           </p>
           <button
             type="button"

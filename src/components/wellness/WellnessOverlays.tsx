@@ -147,7 +147,7 @@ export function RitualDetails({
             ))}
           </ul>
           <p className="mt-5 text-xs leading-relaxed text-ocean/55">
-            Demonstration treatment information. Availability is confirmed by
+            {siteConfig.isDemo && "Demonstration treatment information. "}Availability is confirmed by
             the property after enquiry.
           </p>
           <button
@@ -453,9 +453,10 @@ export function WellnessEnquiry({
               </div>
               {!whatsappNumber && (
                 <p className="mt-4 text-xs leading-relaxed text-ocean/55">
-                  Online sending is not configured for this demonstration yet —
-                  copy the enquiry to share it with the property.
-                </p>
+                  {siteConfig.isDemo
+                    ? "Online sending is not configured for this demonstration yet — copy the enquiry to share it with the property."
+                    : "Nothing was sent. Copy the enquiry and share it with the property directly."}
+                  </p>
               )}
             </div>
           )}
