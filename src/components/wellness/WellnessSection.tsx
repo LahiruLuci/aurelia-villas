@@ -288,7 +288,7 @@ export function WellnessSection({
           <BotanicalFrond className="pointer-events-none absolute -top-16 left-0 hidden h-44 w-44 text-moss/40 lg:block" />
           <p
             data-wellness-label
-            className="label-caps mb-6 flex items-center gap-4 text-[#8a6f3e]"
+            className="label-caps mb-6 flex items-center gap-4 text-gold-deep"
           >
             <span className="h-px w-10 bg-[#b69865]" aria-hidden />
             {wellnessIntro.label}
@@ -384,7 +384,7 @@ export function WellnessSection({
         className="mx-auto max-w-[2560px] scroll-mt-24 px-[var(--page-pad)] py-20 sm:py-24"
       >
         <div data-rituals-head className="max-w-3xl">
-          <p className="label-caps mb-6 flex items-center gap-4 text-[#8a6f3e]">
+          <p className="label-caps mb-6 flex items-center gap-4 text-gold-deep">
             <span className="h-px w-10 bg-[#b69865]" aria-hidden />
             Our Signature Rituals
           </p>
@@ -419,13 +419,13 @@ export function WellnessSection({
               onClick={() => selectRitual(i)}
               className={cx(
                 "flex min-h-14 cursor-pointer items-baseline gap-3 px-2 py-4 text-left transition-colors lg:flex-1 lg:justify-center",
-                active === i ? "text-ocean" : "text-ocean/45 hover:text-ocean/75",
+                active === i ? "text-ocean" : "text-ocean/75 hover:text-ocean/75",
               )}
             >
               <span
                 className={cx(
                   "text-[0.65rem] font-medium tracking-[0.24em]",
-                  active === i ? "text-[#8a6f3e]" : "text-ocean/35",
+                  active === i ? "text-gold-deep" : "text-ocean/75",
                 )}
               >
                 {r.number}
@@ -474,7 +474,7 @@ export function WellnessSection({
             className="relative z-10 mx-4 -mt-8 border border-[#d7d5c9] bg-pearl p-7 shadow-[0_24px_60px_-32px_rgba(16,44,44,0.35)] sm:mx-8 sm:p-9 lg:absolute lg:right-0 lg:top-1/2 lg:mx-0 lg:mt-0 lg:w-[37%] lg:-translate-y-1/2 lg:p-11"
           >
             <BotanicalFrond className="pointer-events-none absolute right-5 top-5 h-20 w-20 text-moss/25" />
-            <p data-info-item className="text-[0.68rem] font-medium tracking-[0.28em] text-[#8a6f3e]">
+            <p data-info-item className="text-[0.68rem] font-medium tracking-[0.28em] text-gold-deep">
               {ritual.number} / 04 · {ritual.category.toUpperCase()}
             </p>
             <h4
@@ -491,11 +491,11 @@ export function WellnessSection({
               className="mt-6 flex flex-wrap gap-x-10 gap-y-3 border-t border-[#d7d5c9] pt-5 text-sm"
             >
               <div>
-                <dt className="label-caps !text-[0.6rem] text-ocean/50">Duration</dt>
+                <dt className="label-caps !text-[0.6rem] text-ocean/75">Duration</dt>
                 <dd className="mt-1 font-medium">{ritual.duration}</dd>
               </div>
               <div>
-                <dt className="label-caps !text-[0.6rem] text-ocean/50">Setting</dt>
+                <dt className="label-caps !text-[0.6rem] text-ocean/75">Setting</dt>
                 <dd className="mt-1 font-medium">{ritual.setting}</dd>
               </div>
             </dl>

@@ -7,6 +7,7 @@ export function HeroControls({
   index,
   total,
   paused,
+  reduced,
   autoplaySeconds,
   progressKey,
   onPrev,
@@ -17,6 +18,7 @@ export function HeroControls({
   index: number;
   total: number;
   paused: boolean;
+  reduced: boolean;
   autoplaySeconds: number;
   progressKey: string;
   onPrev: () => void;
@@ -27,7 +29,7 @@ export function HeroControls({
   const btn =
     "flex h-11 w-11 cursor-pointer items-center justify-center text-ivory transition-colors duration-300 hover:text-ivory";
   return (
-    <div className="flex items-center gap-1 sm:gap-2" aria-label="Hero slides">
+    <div className="flex items-center gap-1 sm:gap-2" role="group" aria-label="Hero slides">
       <span className="text-[0.72rem] font-medium tracking-[0.2em] text-ivory" aria-hidden>
         {pad2(index + 1)}
       </span>
@@ -45,7 +47,7 @@ export function HeroControls({
       <span className="text-[0.72rem] tracking-[0.2em] text-ivory/60" aria-hidden>
         {pad2(total)}
       </span>
-      <span className="sr-only" role="status">
+      <span className="sr-only" aria-live={paused ? "polite" : "off"}>
         Slide {index + 1} of {total}
       </span>
       <div className="ml-2 flex items-center sm:ml-4">
@@ -59,8 +61,8 @@ export function HeroControls({
           type="button"
           onClick={onTogglePause}
           aria-label={paused ? "Play automatic slides" : "Pause automatic slides"}
-          aria-pressed={paused}
-          className={btn}
+          hidden={reduced}
+          className={reduced ? "hidden" : btn}
         >
           {paused ? (
             <Play className="h-4 w-4" strokeWidth={1.65} aria-hidden />

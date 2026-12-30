@@ -74,6 +74,8 @@ export function AureliaExperience() {
     setReservationOpen(true);
   }, []);
 
+  const closeReservation = useCallback(() => setReservationOpen(false), []);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
   const [destination, setDestination] = useState<NavAction | null>(null);
 
   // Navigate after the menu releases the page scroll lock.
@@ -82,8 +84,12 @@ export function AureliaExperience() {
     const frame = requestAnimationFrame(() => {
       const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "instant" : "smooth";
-      if (destination === "home") window.scrollTo({ top: 0, behavior });
-      else document.getElementById(destination)?.scrollIntoView({ behavior });
+      const target = document.getElementById(destination === "home" ? "main-content" : destination);
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ behavior });
+      }
       setDestination(null);
     });
     return () => cancelAnimationFrame(frame);
@@ -101,6 +107,7 @@ export function AureliaExperience() {
 
   return (
     <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <Navbar
         scrolled={scrolled}
         menuOpen={menuOpen}
@@ -110,11 +117,12 @@ export function AureliaExperience() {
       />
       <FullscreenMenu
         open={menuOpen}
-        onClose={() => setMenuOpen(false)}
+        onClose={closeMenu}
         onAction={onNavAction}
       />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
+        <h1 className="sr-only">Aurelia Private Ocean Villas on Sri Lanka’s Southern Coast</h1>
         <HeroSection
           overlaysOpen={anyOverlay}
           onExplore={() => onNavAction("villas")}
@@ -164,7 +172,7 @@ export function AureliaExperience() {
         open={reservationOpen}
         value={inquiry}
         onChange={setInquiry}
-        onClose={() => setReservationOpen(false)}
+        onClose={closeReservation}
       />
     </>
   );

@@ -306,7 +306,7 @@ export function ExperiencesSection({
       <p className="font-display text-xl tabular-nums text-ocean" aria-live="off">
         {pad(active + 1)}
         <span className="mx-1 text-ocean/40">/</span>
-        <span className="text-ocean/50">{pad(TOTAL)}</span>
+        <span className="text-ocean/75">{pad(TOTAL)}</span>
       </p>
       <div className="relative min-w-0 flex-1">
         <svg
@@ -378,12 +378,12 @@ export function ExperiencesSection({
   const itemCaption = (e: (typeof experiences)[number]) => (
     <>
       <p className="label-caps" style={{ color: e.accentColour }}>
-        {e.number} <span className="mx-1 text-ocean/35">/</span> {e.category}
+        {e.number} <span className="mx-1 text-ocean/75">/</span> {e.category}
       </p>
       <h3 className="font-display mt-1.5 text-[clamp(1.9rem,2.8vw,2.9rem)] font-light leading-[1.05] text-ocean">
         {e.title}
       </h3>
-      <p className="label-caps mt-2 text-ocean/55">{e.location}</p>
+      <p className="label-caps mt-2 text-ocean/75">{e.location}</p>
       <p className="mt-3 max-w-[26rem] text-[0.95rem] leading-relaxed text-body-green">
         {e.shortDescription}
       </p>
@@ -475,7 +475,7 @@ export function ExperiencesSection({
                   aria-hidden
                 />
               </button>
-              <p className="label-caps text-ocean/45">
+              <p className="label-caps text-ocean/75">
                 {experiencesIntro.hint}
               </p>
             </div>
@@ -569,7 +569,7 @@ export function ExperiencesSection({
               <button
                 type="button"
                 onClick={skip}
-                className="link-line min-h-11 cursor-pointer text-[0.68rem] uppercase tracking-[0.24em] text-ocean/55 transition-colors hover:text-ocean"
+                className="link-line min-h-11 cursor-pointer text-[0.68rem] uppercase tracking-[0.24em] text-ocean/75 transition-colors hover:text-ocean"
               >
                 Skip Experiences →
               </button>

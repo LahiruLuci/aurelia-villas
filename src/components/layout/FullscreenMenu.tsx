@@ -24,7 +24,7 @@ export function FullscreenMenu({
   useEffect(() => {
     if (!open) return;
     panelRef.current?.scrollTo(0, 0);
-    const t = setTimeout(() => firstRef.current?.focus({ preventScroll: true }), 450);
+    const t = requestAnimationFrame(() => firstRef.current?.focus({ preventScroll: true }));
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "Tab" && panelRef.current) {
@@ -45,7 +45,7 @@ export function FullscreenMenu({
     };
     document.addEventListener("keydown", onKey);
     return () => {
-      clearTimeout(t);
+      cancelAnimationFrame(t);
       document.removeEventListener("keydown", onKey);
     };
   }, [open, onClose]);

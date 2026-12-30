@@ -280,7 +280,7 @@ export function DayExperience() {
         <p className="day-intro-fade mx-auto mt-6 max-w-[540px] text-[15px] leading-[1.8] text-body-green md:text-[17px]">
           {dayIntro.description}
         </p>
-        <p className="day-intro-fade label-caps mt-8 text-ocean/60">
+        <p className="day-intro-fade label-caps mt-8 text-ocean/75">
           {dayIntro.hint}
           <span className="scroll-line mx-auto mt-3 block h-10 w-px bg-gold-deep/70" aria-hidden />
         </p>

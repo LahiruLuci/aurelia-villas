@@ -204,7 +204,12 @@ export function HeroSection({
         if (dx > 0) goNext();
         else goPrev();
       }}
+      onFocus={(e) => {
+        // Do not replace a focused slide link during keyboard navigation.
+        if (e.target.closest("[data-hero-content]")) setUserPaused(true);
+      }}
       onKeyDown={(e) => {
+        if (!(e.target instanceof Element) || !e.target.closest('[role="group"]')) return;
         if (e.key === "ArrowRight") goNext();
         if (e.key === "ArrowLeft") goPrev();
       }}
@@ -234,6 +239,7 @@ export function HeroSection({
             index={index}
             total={total}
             paused={paused}
+            reduced={reduced}
             autoplaySeconds={siteConfig.hero.autoplaySeconds}
             progressKey={`${index}-${cycle}`}
             onPrev={goPrev}

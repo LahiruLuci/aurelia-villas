@@ -19,7 +19,7 @@ export function HeroContent({
         <span className="h-px w-12 bg-gold/90" aria-hidden />
         {slide.location}
       </p>
-      <h1 className="hero-headline font-display text-ivory">
+      <p className="hero-headline font-display text-ivory">
         <span className="line-mask">
           <span data-headline-line>{slide.headlineLineOne}</span>
         </span>
@@ -28,7 +28,7 @@ export function HeroContent({
             {slide.headlineLineTwo}
           </span>
         </span>
-      </h1>
+      </p>
       <p
         data-hero-fade
         className="mt-6 max-w-[30rem] text-[0.98rem] leading-[1.75] text-ivory/88 sm:mt-8 sm:text-[1.05rem]"
