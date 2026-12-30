@@ -311,7 +311,7 @@ export function FinalReservationSection({
               srcSet={`${siteConfig.closing.image.replace("w=2400", "w=1280").replace("h=1350", "h=720")} 1280w, ${siteConfig.closing.image.replace("w=2400", "w=1920").replace("h=1350", "h=1080")} 1920w, ${siteConfig.closing.image} 2400w`}
               sizes="100vw"
               alt={siteConfig.closing.alt}
-              loading="eager"
+              loading="lazy"
               fetchPriority="low"
               decoding="async"
               className="absolute inset-0 h-full w-full object-cover object-[50%_55%] saturate-[0.88] md:object-[50%_58%]"

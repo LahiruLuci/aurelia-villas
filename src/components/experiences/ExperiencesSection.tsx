@@ -536,7 +536,7 @@ export function ExperiencesSection({
                       alt={e.imageAlt}
                       fill
                       sizes={`${Math.ceil(e.frameWidthVw)}vw`}
-                      loading={i < 2 ? "eager" : "lazy"}
+                      loading="lazy"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                       style={{ objectPosition: e.imagePosition }}
                     />
@@ -622,7 +622,7 @@ export function ExperiencesSection({
                     alt={e.imageAlt}
                     fill
                     sizes="84vw"
-                    loading={i < 2 ? "eager" : "lazy"}
+                    loading="lazy"
                     className="object-cover"
                     style={{ objectPosition: e.imagePosition }}
                   />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+import { OverlayImage } from "@/components/ui/OverlayImage";
 import { ArrowUpRight } from "lucide-react";
 import { navigation, type NavAction } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
@@ -135,7 +135,7 @@ export function FullscreenMenu({
         </nav>
 
         <div className="relative hidden overflow-hidden lg:block" aria-hidden>
-          <Image
+          <OverlayImage open={open}
             loader={unsplashLoader}
             src={menuImage.src}
             alt=""

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { OverlayImage } from "@/components/ui/OverlayImage";
 import { ArrowRight, Check, Copy, MessageCircle, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import {
@@ -101,7 +101,7 @@ export function RitualDetails({
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div className="relative aspect-[16/10] overflow-hidden">
-          <Image
+          <OverlayImage open={open}
             loader={unsplashLoader}
             src={ritual.image}
             alt={ritual.imageAlt}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+import { OverlayImage } from "@/components/ui/OverlayImage";
 import { ArrowRight, Images, X } from "lucide-react";
 import type { Villa } from "@/types/villa";
 import { unsplashLoader } from "@/lib/imageLoader";
@@ -91,7 +91,7 @@ export function VillaDetailPanel({
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div className="relative aspect-[16/10] overflow-hidden">
-          <Image
+          <OverlayImage open={open}
             loader={unsplashLoader}
             src={villa.coverImage}
             alt={villa.imageAlt}
